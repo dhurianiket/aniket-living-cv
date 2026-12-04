@@ -71,41 +71,46 @@ export function useAnalytics() {
   return { recordEvent };
 }
 
-// Use this for submitting contact requests
+// Use this for submitting contact requests (matches exact firestore.rules schema)
 export function useContact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const submitContact = useCallback(async (email: string, message: string) => {
+  const submitContact = useCallback(async (email: string, message: string): Promise<boolean> => {
     setIsSubmitting(true);
     setError(null);
     setSuccess(false);
-    
+
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
     if (!db) {
-      // Logic for fallback behavior when Firebase isn't hooked up yet
-      console.warn('Firebase DB not initialized. Simulating submission.');
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setSuccess(true);
-      }, 1000);
-      return true;
+      setIsSubmitting(false);
+      return false;
     }
 
     try {
-      if (!email.match(/^[^@]+@[^@]+\.[a-zA-Z]{2,}$/)) {
-        throw new Error('Invalid email format');
+      if (
+        trimmedEmail.length < 5 ||
+        trimmedEmail.length > 200 ||
+        !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmedEmail)
+      ) {
+        throw new Error('Please enter a valid email address.');
+      }
+      if (!trimmedMessage) {
+        throw new Error('Please enter a message before sending.');
       }
 
       await addDoc(collection(db, 'contacts'), {
-        email,
-        message: message.substring(0, 5000), // Firestore limits based on rules
+        email: trimmedEmail,
+        message: trimmedMessage.substring(0, 5000),
         createdAt: serverTimestamp(),
       });
       setSuccess(true);
       return true;
     } catch (err: any) {
-      setError(err?.message || 'Failed to send message');
+      setError(err?.message || 'Failed to archive message in Cloud Firestore.');
       handleFirestoreError(err, OperationType.CREATE, 'contacts');
       return false;
     } finally {

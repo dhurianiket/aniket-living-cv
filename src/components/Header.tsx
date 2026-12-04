@@ -13,6 +13,7 @@ import {
   Key,
   FileText,
   Search,
+  Layers,
 } from "lucide-react";
 import { cn } from "../utils";
 import { getFirebaseConfigStatus } from "../lib/firebase";
@@ -30,10 +31,10 @@ export function Header() {
   const configStatus = getFirebaseConfigStatus();
 
   const modes: { id: ViewMode; label: string; icon: React.ReactNode }[] = [
-    { id: "default", label: "Default", icon: null },
-    { id: "recruiter", label: "Recruiter", icon: <Briefcase className="w-4 h-4" /> },
-    { id: "founder", label: "Founder", icon: <Rocket className="w-4 h-4" /> },
-    { id: "creative", label: "Creative", icon: <Palette className="w-4 h-4" /> },
+    { id: "default", label: "Default", icon: <Layers className="w-3.5 h-3.5" /> },
+    { id: "recruiter", label: "Recruiter", icon: <Briefcase className="w-3.5 h-3.5" /> },
+    { id: "founder", label: "Founder", icon: <Rocket className="w-3.5 h-3.5" /> },
+    { id: "creative", label: "Creative", icon: <Palette className="w-3.5 h-3.5" /> },
   ];
 
   const scrollTo = (id: string) => {
@@ -98,26 +99,26 @@ export function Header() {
             )}
           </a>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-3 lg:gap-4">
+          {/* Desktop Navigation — tuned across md (768px), lg (1024px), xl (1280px+) with zero wrapping or clipping */}
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4 shrink-0">
             <button
               type="button"
               onClick={() => scrollTo("skills")}
-              className="text-xs font-mono text-gray-300 hover:text-brand-cyan transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 text-xs font-mono text-gray-300 hover:text-brand-cyan transition-colors cursor-pointer"
             >
               3D Skills
             </button>
             <button
               type="button"
               onClick={() => scrollTo("projects")}
-              className="text-xs font-mono text-gray-300 hover:text-brand-cyan transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 text-xs font-mono text-gray-300 hover:text-brand-cyan transition-colors cursor-pointer"
             >
               Systems
             </button>
             <button
               type="button"
               onClick={() => scrollTo("experience")}
-              className="hidden lg:inline-block text-xs font-mono text-gray-300 hover:text-brand-violet transition-colors cursor-pointer"
+              className="hidden xl:inline-block whitespace-nowrap shrink-0 text-xs font-mono text-gray-300 hover:text-brand-violet transition-colors cursor-pointer"
             >
               Experience
             </button>
@@ -126,10 +127,10 @@ export function Header() {
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
               aria-label="Open Command Palette"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40 transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40 transition-colors cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5 text-brand-cyan" />
-              <span className="hidden xl:inline">Command</span>
+              <Search className="w-3.5 h-3.5 text-brand-cyan shrink-0" />
+              <span className="hidden 2xl:inline">Command</span>
               <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-black/50 border border-white/10 text-gray-300">
                 ⌘K
               </kbd>
@@ -140,16 +141,16 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               download="Aniket_Dhuri_Executive_Resume.pdf"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-full text-xs font-mono bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
               title="Download Executive Resume (PDF)"
             >
-              <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <FileText className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               <span>Resume</span>
             </a>
 
-            <div className="w-px h-5 bg-white/10" aria-hidden="true" />
+            <div className="w-px h-5 bg-white/10 shrink-0" aria-hidden="true" />
 
-            <div className="flex gap-1 p-1 glass-panel rounded-full" role="group" aria-label="Persona view modes">
+            <div className="flex gap-1 p-1 glass-panel rounded-full shrink-0" role="group" aria-label="Persona view modes">
               {modes.map((m) => (
                 <button
                   key={m.id}
@@ -157,15 +158,16 @@ export function Header() {
                   onClick={() => setMode(m.id)}
                   aria-pressed={mode === m.id}
                   aria-label={`Switch to ${m.label} mode`}
+                  title={`${m.label} mode`}
                   className={cn(
-                    "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono transition-colors duration-200 cursor-pointer",
+                    "whitespace-nowrap shrink-0 flex items-center gap-1.5 px-2 xl:px-2.5 py-1 rounded-full text-xs font-mono transition-colors duration-200 cursor-pointer",
                     mode === m.id
-                      ? "bg-white/12 text-white"
+                      ? "bg-white/14 text-white"
                       : "text-gray-400 hover:text-gray-200 hover:bg-white/5"
                   )}
                 >
                   {m.icon}
-                  <span>{m.label}</span>
+                  <span className="hidden xl:inline">{m.label}</span>
                 </button>
               ))}
             </div>
@@ -175,7 +177,7 @@ export function Header() {
               onClick={() => setReduceMotion(!reduceMotion)}
               title={reduceMotion ? "Enable 3D & Motion" : "Reduce Motion"}
               aria-label={reduceMotion ? "Enable 3D & Motion" : "Reduce Motion"}
-              className="flex items-center justify-center p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+              className="shrink-0 flex items-center justify-center p-2 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
             >
               {reduceMotion ? <MinusCircle className="w-4 h-4" /> : <Activity className="w-4 h-4" />}
             </button>
@@ -184,10 +186,10 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setShowWarningDetails(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono bg-brand-amber/10 text-brand-amber border border-brand-amber/30 hover:bg-brand-amber/20 transition-colors cursor-pointer"
+                className="whitespace-nowrap shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-mono bg-brand-amber/10 text-brand-amber border border-brand-amber/30 hover:bg-brand-amber/20 transition-colors cursor-pointer"
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Fix Config</span>
+                <span className="hidden xl:inline">Fix Config</span>
               </button>
             )}
 
@@ -195,10 +197,11 @@ export function Header() {
               type="button"
               onClick={() => setScanModalOpen(true)}
               aria-label="Scan Profile"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30 hover:bg-brand-cyan/20 transition-colors cursor-pointer"
+              className="whitespace-nowrap shrink-0 flex items-center gap-1.5 px-2.5 lg:px-3.5 py-1.5 rounded-full text-xs font-mono bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30 hover:bg-brand-cyan/20 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Scan Profile</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden lg:inline">Scan Profile</span>
+              <span className="lg:hidden">Scan</span>
             </button>
           </nav>
 

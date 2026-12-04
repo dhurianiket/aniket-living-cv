@@ -8,6 +8,7 @@ import { useAppState } from "../AppStateContext";
 import { SkillVisual } from "./SkillVisuals";
 import { SpotlightCard, type SpotlightAccent } from "./SpotlightCard";
 import { hasWebGLSupport } from "../lib/webgl";
+import { SkillNodeIcon, TechIcon } from "./TechIcon";
 
 const SkillGalaxyCanvas = React.lazy(() =>
   import("./SkillGalaxyCanvas").then((m) => ({ default: m.SkillGalaxyCanvas }))
@@ -304,6 +305,7 @@ export function SkillConstellation() {
                           : "bg-white/5 border-white/10 text-gray-300 hover:border-white/25 hover:text-white"
                       )}
                     >
+                      <SkillNodeIcon id={skill.id} className="w-3.5 h-3.5 shrink-0" />
                       <span className={cn("font-semibold tabular-nums", CATEGORY_TEXT_CLASS[skill.category])}>
                         {skill.level}%
                       </span>
@@ -407,9 +409,10 @@ export function SkillConstellation() {
                       {activeSkill.tools.map((tool) => (
                         <span
                           key={tool}
-                          className="text-xs font-mono px-2.5 py-1 bg-white/5 rounded-md border border-white/10 text-gray-200"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1.5 bg-white/5 rounded-md border border-white/10 text-gray-200"
                         >
-                          {tool}
+                          <TechIcon name={tool} className="w-3.5 h-3.5" />
+                          <span>{tool}</span>
                         </span>
                       ))}
                     </div>

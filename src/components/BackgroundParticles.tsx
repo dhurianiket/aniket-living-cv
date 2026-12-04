@@ -13,9 +13,9 @@ interface Star {
 }
 
 /**
- * Lightweight ambient starfield rendered on a single GPU-composited `<canvas>`
- * instead of 16 individual animated DOM nodes. Draws once statically when
- * `reduceMotion` is active and pauses automatically when tab is hidden.
+ * Rich ambient neural starfield rendered on a single GPU-composited `<canvas>`
+ * with subtle constellation connections between nearby particles so the page
+ * background never looks blank. Pauses on hidden tabs & renders statically on reduceMotion.
  */
 export function BackgroundParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,16 +32,16 @@ export function BackgroundParticles() {
     let stars: Star[] = [];
 
     const buildStars = () => {
-      const count = reduceMotion ? 22 : width < 768 ? 26 : 42;
+      const count = reduceMotion ? 26 : width < 768 ? 30 : 54;
       stars = Array.from({ length: count }, (_, i) => ({
         x: ((i * 137.508) % 100) * 0.01 * width,
         y: ((i * 73.13) % 100) * 0.01 * height,
-        r: (i % 3) * 0.55 + 0.85,
-        vx: ((i % 2 === 0 ? 1 : -1) * (4 + (i % 5))) * 0.015,
-        vy: -(5 + (i % 6)) * 0.025,
-        alpha: 0.14 + (i % 4) * 0.07,
+        r: (i % 3) * 0.65 + 1.0,
+        vx: ((i % 2 === 0 ? 1 : -1) * (5 + (i % 5))) * 0.028,
+        vy: -(6 + (i % 6)) * 0.032,
+        alpha: 0.24 + (i % 4) * 0.1,
         phase: i * 0.7,
-        tint: i % 5 === 0 ? "138, 43, 226" : i % 7 === 0 ? "212, 175, 55" : "0, 240, 255",
+        tint: i % 4 === 0 ? "138, 43, 226" : i % 6 === 0 ? "212, 175, 55" : "0, 240, 255",
       }));
     };
 
@@ -60,15 +60,38 @@ export function BackgroundParticles() {
 
     const drawFrame = (time: number, animate: boolean) => {
       ctx.clearRect(0, 0, width, height);
-      for (const star of stars) {
+
+      // Draw subtle constellation links between nearby particles
+      const maxDist = width < 768 ? 115 : 145;
+      ctx.lineWidth = 0.7;
+      for (let i = 0; i < stars.length; i++) {
+        const a = stars[i];
         if (animate) {
-          star.x += star.vx;
-          star.y += star.vy;
-          if (star.y < -8) star.y = height + 8;
-          if (star.x < -8) star.x = width + 8;
-          if (star.x > width + 8) star.x = -8;
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.y < -12) a.y = height + 12;
+          if (a.x < -12) a.x = width + 12;
+          if (a.x > width + 12) a.x = -12;
         }
-        const twinkle = animate ? 0.65 + 0.35 * Math.sin(time * 0.0012 + star.phase) : 1;
+        for (let j = i + 1; j < stars.length; j++) {
+          const b = stars[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < maxDist) {
+            const linkAlpha = (1 - dist / maxDist) * 0.14;
+            ctx.strokeStyle = `rgba(0, 240, 255, ${linkAlpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw particles with soft glow
+      for (const star of stars) {
+        const twinkle = animate ? 0.68 + 0.32 * Math.sin(time * 0.0014 + star.phase) : 1;
         ctx.fillStyle = `rgba(${star.tint}, ${(star.alpha * twinkle).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
@@ -78,9 +101,7 @@ export function BackgroundParticles() {
 
     if (reduceMotion) {
       drawFrame(0, false);
-      return () => {
-        window.removeEventListener("resize", resize);
-      };
+      return () => window.removeEventListener("resize", resize);
     }
 
     let rafId = 0;

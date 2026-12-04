@@ -6,6 +6,7 @@ import { useAppState, type ViewMode } from "../AppStateContext";
 import { cn } from "../utils";
 import { SpotlightCard } from "./SpotlightCard";
 import { ProjectMiniSandbox } from "./ProjectMiniSandbox";
+import { TechIcon } from "./TechIcon";
 
 const FAST_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
@@ -254,8 +255,12 @@ export function FeaturedProjects() {
 
                       <div className="pt-5 border-t border-white/10 flex flex-wrap gap-2 mt-auto">
                         {project.tools.map((tool) => (
-                          <span key={tool} className="text-xs font-mono px-2 py-1 bg-black/50 text-gray-300 rounded border border-white/5">
-                            {tool}
+                          <span
+                            key={tool}
+                            className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 bg-black/50 text-gray-200 rounded-md border border-white/10"
+                          >
+                            <TechIcon name={tool} className="w-3.5 h-3.5" />
+                            <span>{tool}</span>
                           </span>
                         ))}
                       </div>

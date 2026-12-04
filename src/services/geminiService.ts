@@ -91,7 +91,7 @@ export function resolveGroundedLocalAnswer(prompt: string): string {
       "- **Aegis Health AI ([aegishealthai.co.in](https://aegishealthai.co.in)):** वैद्यकीय लॅब रिपोर्ट्सचे सोप्या भाषेत विश्लेषण करणारा AI प्लॅटफॉर्म — **NVIDIA Inception**, **Google for Startups**, आणि **AWS Activate** द्वारे समर्थित.",
       "- **Deoyani Movies OTT ([deoyanimovies.com](https://www.deoyanimovies.com)):** झिरो-ट्रस्ट Multi-DRM (Widevine/FairPlay), Razorpay TVOD आणि 4K थिएट्रिकल मास्टरिंगसह स्वतंत्र OTT स्ट्रीमिंग प्लॅटफॉर्म.",
       "- **Anamika Tours ([anamikatours.com](https://anamikatours.com)):** Quiet-Luxury कौटुंबिक व तीर्थयात्रा टूर प्लॅटफॉर्म — बहुभाषिक AI Concierge (मराठी, हिंदी, इंग्रजी) व पारदर्शक INR/GST/TCS किंमत प्रणाली.",
-      "- **संपर्क:** `dhurianiket@gmail.com` किंवा `aniket@aegishealthai.co.in`",
+      "- **संपर्क:** `dhurianiket@gmail.com` | WhatsApp: [+91 99693 30257](https://wa.me/919969330257)",
     ].join("\n");
   }
 
@@ -103,7 +103,7 @@ export function resolveGroundedLocalAnswer(prompt: string): string {
       "- **Aegis Health AI ([aegishealthai.co.in](https://aegishealthai.co.in)):** क्लिनिकल-ग्रेड हेल्थ इंटेलिजेंस प्लेटफॉर्म — **NVIDIA Inception**, **Google for Startups Cloud Program** और **AWS Activate** से मान्यता प्राप्त।",
       "- **Deoyani Movies OTT ([deoyanimovies.com](https://www.deoyanimovies.com)):** Zero-Trust Multi-DRM, Razorpay TVOD और बहुभाषी AI Concierge के साथ लाइव OTT स्ट्रीमिंग प्लेटफॉर्म।",
       "- **Anamika Tours ([anamikatours.com](https://anamikatours.com)):** Quiet-Luxury भारत व विदेशी यात्रा प्लेटफॉर्म — हिंदी, मराठी और अंग्रेज़ी AI Concierge के साथ।",
-      "- **संपर्क:** `dhurianiket@gmail.com` | `aniket@aegishealthai.co.in`",
+      "- **संपर्क:** `dhurianiket@gmail.com` | WhatsApp: [+91 99693 30257](https://wa.me/919969330257)",
     ].join("\n");
   }
 
@@ -187,10 +187,11 @@ export function resolveGroundedLocalAnswer(prompt: string): string {
     ].join("\n");
   }
 
-  if (/\b(contact|hire|email|linkedin|github|reach|available|work with|startup|location|based)\b/i.test(lower)) {
+  if (/\b(contact|hire|email|whatsapp|phone|number|call|linkedin|github|reach|available|work with|startup|location|based)\b/i.test(lower)) {
     return [
       "### Connect With Aniket Dhuri",
       "Based in **Mumbai, India** — available for global, remote, and hybrid leadership, AI architecture, and technical partnership opportunities.",
+      "- **WhatsApp Direct:** [+91 99693 30257](https://wa.me/919969330257?text=Hi%20Aniket%2C%20I%20visited%20your%20Living%20CV%20and%20would%20love%20to%20connect.)",
       "- **Personal Email:** `dhurianiket@gmail.com`",
       "- **Work Email:** `aniket@aegishealthai.co.in`",
       "- **LinkedIn:** [linkedin.com/in/aniket-dhuri](https://www.linkedin.com/in/aniket-dhuri-273094225)",

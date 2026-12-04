@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useAppState } from "../AppStateContext";
 import { cn } from "../utils";
+import { FaWhatsapp } from "react-icons/fa";
 
 interface CommandItem {
   id: string;
@@ -82,6 +83,22 @@ export function CommandPalette() {
         run: () => {
           setCommandPaletteOpen(false);
           setScanModalOpen(true);
+        },
+      },
+      {
+        id: "act-whatsapp",
+        group: "Actions",
+        label: "Chat Directly on WhatsApp (+91 99693 30257)",
+        hint: "WhatsApp",
+        // @ts-ignore
+        icon: <FaWhatsapp className="w-4 h-4 text-emerald-400" />,
+        run: () => {
+          setCommandPaletteOpen(false);
+          window.open(
+            "https://wa.me/919969330257?text=Hi%20Aniket%2C%20I%20visited%20your%20Living%20CV%20and%20would%20love%20to%20connect.",
+            "_blank",
+            "noopener,noreferrer"
+          );
         },
       },
       {

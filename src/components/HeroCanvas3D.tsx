@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import type { ViewMode } from "../types";
 import { hasWebGLSupport, subscribeRenderVisibility } from "../lib/webgl";
@@ -6,74 +6,54 @@ import { cn } from "../utils";
 
 interface HeroCanvas3DProps {
   mode: ViewMode;
-  variant: "hologram" | "core";
   reduceMotion: boolean;
   className?: string;
 }
 
 const MODE_PALETTE: Record<
   ViewMode,
-  { primary: number; secondary: number; ring: number; emissive: number }
+  { primary: number; secondary: number; accent: number; emissive: number }
 > = {
-  default: { primary: 0x00f0ff, secondary: 0x8a2be2, ring: 0x00f0ff, emissive: 0x052838 },
-  founder: { primary: 0x8a2be2, secondary: 0x10b981, ring: 0x10b981, emissive: 0x1e0b38 },
-  recruiter: { primary: 0x00f0ff, secondary: 0xd4af37, ring: 0x00f0ff, emissive: 0x072434 },
-  creative: { primary: 0xd4af37, secondary: 0xc026d3, ring: 0xd4af37, emissive: 0x2d1e07 },
+  default: { primary: 0x00f0ff, secondary: 0x8a2be2, accent: 0xd4af37, emissive: 0x06384d },
+  founder: { primary: 0x8a2be2, secondary: 0x10b981, accent: 0x00f0ff, emissive: 0x260c47 },
+  recruiter: { primary: 0x00f0ff, secondary: 0xd4af37, accent: 0x38bdf8, emissive: 0x063046 },
+  creative: { primary: 0xd4af37, secondary: 0xc026d3, accent: 0x00f0ff, emissive: 0x3b2406 },
 };
 
-function StaticCoreFallback({ variant }: { variant: "hologram" | "core" }) {
-  return (
-    <div className="w-full h-full flex items-center justify-center pointer-events-none select-none">
-      <div
-        className={cn(
-          "relative flex items-center justify-center rounded-full border border-brand-cyan/30",
-          variant === "core" ? "w-56 h-56" : "w-44 h-44 opacity-60"
-        )}
-      >
-        <div className="w-40 h-40 rounded-full border border-dashed border-brand-violet/40 flex items-center justify-center">
-          <div className="w-24 h-24 rounded-2xl rotate-45 border border-brand-cyan/50 bg-gradient-to-br from-brand-cyan/15 to-brand-violet/20 shadow-[0_0_40px_rgba(0,240,255,0.2)]" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /**
- * Interactive WebGL Three.js obsidian neural core.
- * Supports smooth pointer drag-to-orbit with inertia, mode-reactive lighting,
- * automatic offscreen rAF pausing, and clean GPU disposal.
+ * Interactive WebGL Three.js Obsidian Quantum Core shown when the user selects
+ * the "3D Core" view (never overlaid across the executive portrait face).
+ * Features a crystalline faceted torus-knot heart, glassmorphic obsidian shell,
+ * counter-rotating precision gyro rings, orbiting satellite nodes, and smooth drag inertia.
  */
-export function HeroCanvas3D({ mode, variant, reduceMotion, className }: HeroCanvas3DProps) {
+export function HeroCanvas3D({ mode, reduceMotion, className }: HeroCanvas3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [webglReady, setWebglReady] = useState<boolean>(() => hasWebGLSupport());
   const modeRef = useRef<ViewMode>(mode);
-  const variantRef = useRef<"hologram" | "core">(variant);
 
-  // Store refs for live uniform updates without re-mounting WebGL context
   const materialRefs = useRef<{
-    wire?: THREE.MeshBasicMaterial;
-    core?: THREE.MeshStandardMaterial;
-    ring1?: THREE.MeshBasicMaterial;
-    ring2?: THREE.MeshBasicMaterial;
+    knot?: THREE.MeshStandardMaterial;
+    shellWire?: THREE.MeshBasicMaterial;
+    ring1?: THREE.MeshStandardMaterial;
+    ring2?: THREE.MeshStandardMaterial;
     keyLight?: THREE.PointLight;
     rimLight?: THREE.PointLight;
   }>({});
 
   useEffect(() => {
     modeRef.current = mode;
-    const palette = MODE_PALETTE[mode];
+    const p = MODE_PALETTE[mode];
     const refs = materialRefs.current;
-    refs.wire?.color.setHex(palette.primary);
-    refs.core?.emissive.setHex(palette.emissive);
-    refs.ring1?.color.setHex(palette.ring);
-    refs.ring2?.color.setHex(palette.secondary);
-    refs.keyLight?.color.setHex(palette.primary);
-    refs.rimLight?.color.setHex(palette.secondary);
+    refs.knot?.color.setHex(p.primary);
+    refs.knot?.emissive.setHex(p.emissive);
+    refs.shellWire?.color.setHex(p.primary);
+    refs.ring1?.color.setHex(p.primary);
+    refs.ring1?.emissive.setHex(p.primary);
+    refs.ring2?.color.setHex(p.secondary);
+    refs.ring2?.emissive.setHex(p.secondary);
+    refs.keyLight?.color.setHex(p.primary);
+    refs.rimLight?.color.setHex(p.secondary);
   }, [mode]);
-
-  useEffect(() => {
-    variantRef.current = variant;
-  }, [variant]);
 
   useEffect(() => {
     if (reduceMotion || !webglReady) return;
@@ -102,186 +82,189 @@ export function HeroCanvas3D({ mode, variant, reduceMotion, className }: HeroCan
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0, 5.4);
+    camera.position.set(0, 0.15, 5.5);
 
-    const initialPalette = MODE_PALETTE[modeRef.current];
+    const p = MODE_PALETTE[modeRef.current];
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(ambient);
-
-    const keyLight = new THREE.PointLight(initialPalette.primary, 18, 18);
-    keyLight.position.set(3.2, 2.8, 3.6);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const keyLight = new THREE.PointLight(p.primary, 26, 22);
+    keyLight.position.set(3.4, 3.0, 4.0);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(initialPalette.secondary, 15, 18);
-    rimLight.position.set(-3.4, -2.2, 2.8);
+    const rimLight = new THREE.PointLight(p.secondary, 22, 22);
+    rimLight.position.set(-3.6, -2.5, 3.2);
     scene.add(rimLight);
 
+    const accentLight = new THREE.PointLight(p.accent, 14, 18);
+    accentLight.position.set(0, 3.8, -2.5);
+    scene.add(accentLight);
+
     const rootGroup = new THREE.Group();
+    rootGroup.position.y = 0.25;
     scene.add(rootGroup);
 
-    // 1. Faceted Obsidian Core
-    const coreGeo = new THREE.IcosahedronGeometry(1.12, 1);
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x090b18,
-      emissive: initialPalette.emissive,
-      emissiveIntensity: 0.75,
-      metalness: 0.85,
-      roughness: 0.22,
-      flatShading: true,
+    // 1. Sculpted Glowing Quantum Torus-Knot Core
+    const knotGeo = new THREE.TorusKnotGeometry(0.68, 0.18, 128, 24, 2, 3);
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: p.primary,
+      emissive: p.emissive,
+      emissiveIntensity: 1.15,
+      metalness: 0.78,
+      roughness: 0.18,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    rootGroup.add(coreMesh);
+    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+    rootGroup.add(knotMesh);
 
-    // 2. Wireframe Neural Shell
-    const wireGeo = new THREE.IcosahedronGeometry(1.15, 1);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: initialPalette.primary,
-      wireframe: true,
+    // 2. Faceted Translucent Obsidian Crystal Shell
+    const shellGeo = new THREE.OctahedronGeometry(1.36, 1);
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b1026,
+      metalness: 0.4,
+      roughness: 0.12,
+      transmission: 0.5,
       transparent: true,
       opacity: 0.42,
+      flatShading: true,
     });
-    const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-    rootGroup.add(wireMesh);
+    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+    rootGroup.add(shellMesh);
 
-    // 3. Outer Geodesic Lattice
-    const cageGeo = new THREE.IcosahedronGeometry(1.58, 1);
-    const cageMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
+    const shellWireGeo = new THREE.OctahedronGeometry(1.39, 1);
+    const shellWireMat = new THREE.MeshBasicMaterial({
+      color: p.primary,
       wireframe: true,
       transparent: true,
-      opacity: 0.11,
+      opacity: 0.36,
     });
-    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
-    rootGroup.add(cageMesh);
+    const shellWireMesh = new THREE.Mesh(shellWireGeo, shellWireMat);
+    rootGroup.add(shellWireMesh);
 
-    // 4. Orbital Rings + Micro Satellites
-    const ring1Geo = new THREE.TorusGeometry(1.88, 0.012, 12, 96);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: initialPalette.ring,
-      transparent: true,
-      opacity: 0.55,
+    // 3. Precision Metallic Gyroscope Rings + Glowing Satellites
+    const ring1Geo = new THREE.TorusGeometry(1.78, 0.022, 16, 100);
+    const ring1Mat = new THREE.MeshStandardMaterial({
+      color: p.primary,
+      emissive: p.primary,
+      emissiveIntensity: 0.65,
+      metalness: 0.85,
+      roughness: 0.2,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.set(Math.PI / 2.6, Math.PI / 7, 0);
+    ring1.rotation.set(Math.PI / 2.7, Math.PI / 8, 0);
     rootGroup.add(ring1);
 
-    const ring2Geo = new THREE.TorusGeometry(2.14, 0.01, 12, 96);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: initialPalette.secondary,
-      transparent: true,
-      opacity: 0.4,
+    const ring2Geo = new THREE.TorusGeometry(2.05, 0.018, 16, 100);
+    const ring2Mat = new THREE.MeshStandardMaterial({
+      color: p.secondary,
+      emissive: p.secondary,
+      emissiveIntensity: 0.55,
+      metalness: 0.85,
+      roughness: 0.25,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.set(-Math.PI / 3.2, Math.PI / 4, 0);
+    ring2.rotation.set(-Math.PI / 3.1, Math.PI / 4, 0);
     rootGroup.add(ring2);
 
-    const satGeo = new THREE.SphereGeometry(0.055, 12, 12);
-    const satMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const sat1 = new THREE.Mesh(satGeo, satMat);
-    sat1.position.set(1.88, 0, 0);
+    const satGeo = new THREE.SphereGeometry(0.07, 16, 16);
+    const satMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const satMat2 = new THREE.MeshBasicMaterial({ color: 0xd4af37 });
+    const sat1 = new THREE.Mesh(satGeo, satMat1);
+    sat1.position.set(1.78, 0, 0);
     ring1.add(sat1);
-
-    const sat2 = new THREE.Mesh(satGeo, satMat);
-    sat2.position.set(-2.14, 0, 0);
+    const sat2 = new THREE.Mesh(satGeo, satMat2);
+    sat2.position.set(-2.05, 0, 0);
     ring2.add(sat2);
 
-    // 5. Deep Orbital Particle Cloud
-    const particleCount = 160;
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / particleCount);
+    // 4. Orbital Micro-Particle Halo
+    const pCount = 220;
+    const pos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / pCount);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const radius = 1.9 + (i % 5) * 0.24;
-      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = radius * Math.cos(phi);
-      positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+      const rad = 1.65 + (i % 6) * 0.22;
+      pos[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = rad * Math.cos(phi);
+      pos[i * 3 + 2] = rad * Math.sin(phi) * Math.sin(theta);
     }
-    const particlesGeo = new THREE.BufferGeometry();
-    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const particlesMat = new THREE.PointsMaterial({
-      color: 0xa5f3fc,
-      size: 0.032,
+    const ptsGeo = new THREE.BufferGeometry();
+    ptsGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const ptsMat = new THREE.PointsMaterial({
+      color: 0xcffafe,
+      size: 0.036,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.78,
     });
-    const particles = new THREE.Points(particlesGeo, particlesMat);
-    rootGroup.add(particles);
+    const pts = new THREE.Points(ptsGeo, ptsMat);
+    rootGroup.add(pts);
 
     materialRefs.current = {
-      wire: wireMat,
-      core: coreMat,
+      knot: knotMat,
+      shellWire: shellWireMat,
       ring1: ring1Mat,
       ring2: ring2Mat,
       keyLight,
       rimLight,
     };
 
-    // Drag & inertia state
+    // Drag & inertia controls
     let isDragging = false;
     let lastX = 0;
     let lastY = 0;
     let velX = 0;
     let velY = 0;
-    let targetRotX = 0.24;
-    let targetRotY = -0.3;
+    let targetRotX = 0.2;
+    let targetRotY = -0.25;
 
-    const handlePointerDown = (e: PointerEvent) => {
-      if (variantRef.current !== "core") return;
+    const onDown = (e: PointerEvent) => {
       isDragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
       canvasEl.setPointerCapture?.(e.pointerId);
     };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!isDragging || variantRef.current !== "core") return;
+    const onMove = (e: PointerEvent) => {
+      if (!isDragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
-      velY = dx * 0.008;
-      velX = dy * 0.008;
+      velY = dx * 0.009;
+      velX = dy * 0.009;
       targetRotY += velY;
       targetRotX = Math.max(-1.2, Math.min(1.2, targetRotX + velX));
     };
-
-    const handlePointerUp = (e: PointerEvent) => {
+    const onUp = (e: PointerEvent) => {
       if (!isDragging) return;
       isDragging = false;
       canvasEl.releasePointerCapture?.(e.pointerId);
     };
 
-    canvasEl.addEventListener("pointerdown", handlePointerDown);
-    canvasEl.addEventListener("pointermove", handlePointerMove);
-    canvasEl.addEventListener("pointerup", handlePointerUp);
-    canvasEl.addEventListener("pointercancel", handlePointerUp);
+    canvasEl.addEventListener("pointerdown", onDown);
+    canvasEl.addEventListener("pointermove", onMove);
+    canvasEl.addEventListener("pointerup", onUp);
+    canvasEl.addEventListener("pointercancel", onUp);
 
     const resize = () => {
-      const width = container.clientWidth || 380;
-      const height = container.clientHeight || 440;
-      camera.aspect = width / height;
+      const w = container.clientWidth || 380;
+      const h = container.clientHeight || 440;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height, false);
+      renderer.setSize(w, h, false);
     };
     resize();
-
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(container);
+    const ro = new ResizeObserver(resize);
+    ro.observe(container);
 
     let isActive = true;
     let rafId = 0;
     let lastTime = performance.now();
 
-    const renderFrame = (now: number) => {
+    const frame = (now: number) => {
       rafId = 0;
       if (!isActive) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
       if (!isDragging) {
-        targetRotY += 0.34 * dt + velY * 0.92;
+        targetRotY += 0.38 * dt + velY * 0.92;
         targetRotX += velX * 0.92;
         velX *= 0.9;
         velY *= 0.9;
@@ -290,71 +273,71 @@ export function HeroCanvas3D({ mode, variant, reduceMotion, className }: HeroCan
       rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.14;
       rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.14;
 
-      cageMesh.rotation.y -= 0.18 * dt;
-      cageMesh.rotation.x += 0.09 * dt;
-      ring1.rotation.z += 0.45 * dt;
-      ring2.rotation.z -= 0.38 * dt;
-      particles.rotation.y -= 0.12 * dt;
-
-      const scaleTarget = variantRef.current === "core" ? 1 : 0.92;
-      rootGroup.scale.lerp(new THREE.Vector3(scaleTarget, scaleTarget, scaleTarget), 0.08);
+      knotMesh.rotation.x += 0.55 * dt;
+      knotMesh.rotation.y -= 0.42 * dt;
+      shellMesh.rotation.y -= 0.18 * dt;
+      shellWireMesh.rotation.y = shellMesh.rotation.y;
+      ring1.rotation.z += 0.55 * dt;
+      ring2.rotation.z -= 0.42 * dt;
+      pts.rotation.y -= 0.14 * dt;
 
       renderer.render(scene, camera);
-      rafId = window.requestAnimationFrame(renderFrame);
+      rafId = window.requestAnimationFrame(frame);
     };
 
-    const startLoop = () => {
+    const start = () => {
       if (!rafId && isActive) {
         lastTime = performance.now();
-        rafId = window.requestAnimationFrame(renderFrame);
+        rafId = window.requestAnimationFrame(frame);
       }
     };
-
-    const stopLoop = () => {
+    const stop = () => {
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
 
-    const unsubscribeVisibility = subscribeRenderVisibility(container, (visible) => {
-      isActive = visible;
-      if (visible) startLoop();
-      else stopLoop();
+    const unsubVis = subscribeRenderVisibility(container, (vis) => {
+      isActive = vis;
+      if (vis) start();
+      else stop();
     });
-
-    startLoop();
+    start();
 
     return () => {
-      stopLoop();
-      unsubscribeVisibility();
-      resizeObserver.disconnect();
-      canvasEl.removeEventListener("pointerdown", handlePointerDown);
-      canvasEl.removeEventListener("pointermove", handlePointerMove);
-      canvasEl.removeEventListener("pointerup", handlePointerUp);
-      canvasEl.removeEventListener("pointercancel", handlePointerUp);
-      coreGeo.dispose();
-      coreMat.dispose();
-      wireGeo.dispose();
-      wireMat.dispose();
-      cageGeo.dispose();
-      cageMat.dispose();
+      stop();
+      unsubVis();
+      ro.disconnect();
+      canvasEl.removeEventListener("pointerdown", onDown);
+      canvasEl.removeEventListener("pointermove", onMove);
+      canvasEl.removeEventListener("pointerup", onUp);
+      canvasEl.removeEventListener("pointercancel", onUp);
+      knotGeo.dispose();
+      knotMat.dispose();
+      shellGeo.dispose();
+      shellMat.dispose();
+      shellWireGeo.dispose();
+      shellWireMat.dispose();
       ring1Geo.dispose();
       ring1Mat.dispose();
       ring2Geo.dispose();
       ring2Mat.dispose();
       satGeo.dispose();
-      satMat.dispose();
-      particlesGeo.dispose();
-      particlesMat.dispose();
+      satMat1.dispose();
+      satMat2.dispose();
+      ptsGeo.dispose();
+      ptsMat.dispose();
       renderer.dispose();
     };
   }, [reduceMotion, webglReady]);
 
   if (reduceMotion || !webglReady) {
     return (
-      <div className={cn("w-full h-full", className)}>
-        <StaticCoreFallback variant={variant} />
+      <div className={cn("w-full h-full flex items-center justify-center", className)}>
+        <div className="w-44 h-44 rounded-full border border-brand-cyan/35 flex items-center justify-center bg-brand-cyan/5 shadow-[0_0_50px_rgba(0,240,255,0.2)]">
+          <div className="w-28 h-28 rounded-2xl rotate-45 border border-brand-violet/50 bg-gradient-to-br from-brand-cyan/20 to-brand-violet/25" />
+        </div>
       </div>
     );
   }
@@ -362,10 +345,9 @@ export function HeroCanvas3D({ mode, variant, reduceMotion, className }: HeroCan
   return (
     <div
       ref={containerRef}
-      aria-hidden="true"
+      aria-label="Interactive 3D Obsidian Quantum Core. Drag to spin."
       className={cn(
-        "canvas-visibility-gate w-full h-full select-none",
-        variant === "core" ? "cursor-grab active:cursor-grabbing touch-none" : "pointer-events-none",
+        "canvas-visibility-gate w-full h-full select-none cursor-grab active:cursor-grabbing touch-none",
         className
       )}
     />
