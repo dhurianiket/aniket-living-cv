@@ -1,51 +1,171 @@
 rules_version = '2';
 
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// aligned with src/hooks/useFirebase.ts:
+//
+// Collection: featureFlags
+// Document ID: {flagId}
+// Access: Public read (getDocs with limit(1)); Admin-only write via Admin SDK / Console
+// Fields:
+//   - Dynamic boolean feature flags (e.g., enableMiniBrain, enableScan)
+//   - Contains no PII
+//
+// Collection: analytics
+// Document ID: auto-generated ({docId})
+// Access: Public append-only (create); Admin-only read, update, delete
+// Fields:
+//   - event: string (required, 1..80 chars, non-whitespace) - event name (e.g., 'open_minibrain')
+//   - userAgent: string (required, 0..350 chars) - truncated browser user agent
+//   - timestamp: timestamp (required, == request.time) - server timestamp
+//   - metadata: map (optional, max 10 keys) - supplementary event metadata
+//
+// Collection: contacts
+// Document ID: auto-generated ({contactId})
+// Access: Public append-only (create); Admin-only read, update, delete (contains PII)
+// Fields:
+//   - email: string (required, 5..200 chars, valid email format) - sender email (PII)
+//   - message: string (required, 1..5000 chars, non-whitespace) - contact message body
+//   - createdAt: timestamp (required, == request.time) - server timestamp
+//
+// Collection: scans
+// Document ID: auto-generated ({scanId})
+// Access: Public append-only (create); Admin-only read, update, delete
+// Fields:
+//   - mode: string (required, enum: 'default' | 'recruiter' | 'founder' | 'creative')
+//   - scanResult: string (required, 1..2000 chars, non-whitespace) - serialized scan payload
+//   - createdAt: timestamp (required, == request.time) - server timestamp
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Global Deny
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate required fields exist on the incoming document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate the incoming document contains an exact set of fields
+    function hasExactFields(data, fields) {
+      return hasRequiredFields(data, fields) && hasOnlyAllowedFields(data, fields);
+    }
+
+    // Validate string type and bounded length
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate non-empty, non-whitespace string within bounded length
+    function validNonEmptyString(value, minLen, maxLen) {
+      return validStringLength(value, minLen, maxLen) &&
+             value.trim().size() >= 1;
+    }
+
+    // Validate email format and bounded length (length checked before regex)
+    function isValidEmail(email) {
+      return validStringLength(email, 5, 200) &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate field is a Firestore server timestamp matching request.time
+    function isServerTimestamp(ts) {
+      return ts is timestamp && ts == request.time;
+    }
+
+    // Validate optional metadata map (if present, must be a map with <= 10 keys)
+    function isValidOptionalMetadata(data) {
+      return !('metadata' in data) ||
+             (data.metadata is map && data.metadata.keys().size() <= 10);
+    }
+
+    // Validate scan mode against strict ViewMode allowlist
+    function isValidScanMode(mode) {
+      return mode is string &&
+             mode in ['default', 'recruiter', 'founder', 'creative'];
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidAnalyticsEvent(data) {
+      return hasRequiredFields(data, ['event', 'userAgent', 'timestamp']) &&
+             hasOnlyAllowedFields(data, ['event', 'userAgent', 'timestamp', 'metadata']) &&
+             validNonEmptyString(data.event, 1, 80) &&
+             validStringLength(data.userAgent, 0, 350) &&
+             isServerTimestamp(data.timestamp) &&
+             isValidOptionalMetadata(data);
+    }
+
+    function isValidContact(data) {
+      return hasExactFields(data, ['email', 'message', 'createdAt']) &&
+             isValidEmail(data.email) &&
+             validNonEmptyString(data.message, 1, 5000) &&
+             isServerTimestamp(data.createdAt);
+    }
+
+    function isValidScan(data) {
+      return hasExactFields(data, ['mode', 'scanResult', 'createdAt']) &&
+             isValidScanMode(data.mode) &&
+             validNonEmptyString(data.scanResult, 1, 2000) &&
+             isServerTimestamp(data.createdAt);
+    }
+
+    // ===============================================================
+    // Default Global Deny (Catch-All)
+    // ===============================================================
+
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // ----- Public Read, Admin Write -----
-    // Feature flags and future dynamic content like featured projects
+    // ===============================================================
+    // Public Read, Admin-Only Write
+    // ===============================================================
+
+    // Feature flags (non-PII boolean config; read via getDocs + limit(1))
     match /featureFlags/{flagId} {
       allow read: if true;
-      allow write: if false; // Only admin via SDK or console
+      allow write: if false; // Admin-only via Admin SDK or Firebase Console
     }
 
-    // ----- Public Append Only (Controlled Writes) -----
-    
+    // ===============================================================
+    // Public Append-Only (Strict Schema Validation)
+    // ===============================================================
+
     // Visitor Activity / Analytics
     match /analytics/{docId} {
-      allow read: if false; // Only admin can read
-      allow create: if true;
+      allow read: if false; // Admin-only read
+      allow create: if isValidAnalyticsEvent(request.resource.data);
       allow update, delete: if false;
     }
 
-    // Contact Form Submissions
+    // Contact Form Submissions (Contains PII)
     match /contacts/{contactId} {
-      allow read: if false; // Only admin can read
-      allow create: if 
-        request.resource.data.keys().hasAll(['email', 'message', 'createdAt']) &&
-        request.resource.data.keys().size() == 3 &&
-        request.resource.data.email is string && request.resource.data.email.size() <= 200 &&
-        request.resource.data.email.matches('^[^@]+@[^@]+\\.[a-zA-Z]{2,}$') &&
-        request.resource.data.message is string && request.resource.data.message.size() <= 5000 &&
-        request.resource.data.createdAt == request.time;
+      allow read: if false; // Admin-only read (PII protected)
+      allow create: if isValidContact(request.resource.data);
       allow update, delete: if false;
     }
 
     // Scan Profile Data / AI Insights
     match /scans/{scanId} {
-      allow read: if false; // Only admin
-      allow create: if 
-        request.resource.data.keys().hasAll(['mode', 'scanResult', 'createdAt']) &&
-        request.resource.data.keys().size() == 3 &&
-        request.resource.data.mode is string && request.resource.data.mode.size() <= 50 &&
-        request.resource.data.scanResult is string && request.resource.data.scanResult.size() <= 2000 &&
-        request.resource.data.createdAt == request.time;
+      allow read: if false; // Admin-only read
+      allow create: if isValidScan(request.resource.data);
       allow update, delete: if false;
     }
   }

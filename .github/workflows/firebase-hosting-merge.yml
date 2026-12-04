@@ -1,21 +1,37 @@
-name: Deploy to Firebase Hosting on merge
-'on':
+name: Deploy to Firebase Hosting & Edge Worker on merge
+
+on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build_and_deploy:
+    name: Security Gate, Build & Deploy SPA
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
-      - name: Install dependencies and build
-        run: npm ci && npm run build
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run lint
+      - name: Build SPA & run client secret-leak guard
+        run: npm run build
         env:
+          # Public Firebase Web SDK config ONLY — NEVER pass GEMINI_API_KEY here!
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
@@ -23,7 +39,6 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
-          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
@@ -32,3 +47,47 @@ jobs:
           projectId: 'aegis-health-app-90697'
           target: 'cv'
           firebaseToolsVersion: '15.34.0'
+
+  deploy_edge_worker:
+    name: Test & Deploy Obsidian Edge Worker
+    needs: build_and_deploy
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || 'ca163e8753d019d7dfa1937535d7ea57' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: workers/aniket-cv-edge/package-lock.json
+      - name: Install Edge Worker dependencies
+        working-directory: workers/aniket-cv-edge
+        run: npm install --no-audit --no-fund
+      - name: Typecheck & Unit Tests (Edge Worker)
+        working-directory: workers/aniket-cv-edge
+        run: |
+          npm run lint
+          npm test
+      - name: Deploy Cloudflare Worker (aniket-cv-edge)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: workers/aniket-cv-edge
+        run: npx --no-install wrangler deploy
+      - name: Sync server-side GEMINI_API_KEY secret to Cloudflare Worker
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: workers/aniket-cv-edge
+        env:
+          SERVER_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$SERVER_GEMINI_KEY" ]; then
+            printf '%s' "$SERVER_GEMINI_KEY" | npx --no-install wrangler secret put GEMINI_API_KEY
+            echo "Synced server-side GEMINI_API_KEY secret to aniket-cv-edge."
+          else
+            echo "::warning title=GEMINI_API_KEY secret not set::Add server-side GEMINI_API_KEY in GitHub Actions Secrets (and delete any legacy VITE_GEMINI_API_KEY) to enable live Edge Gemini inference."
+          fi
+      - name: Notice if CLOUDFLARE_API_TOKEN is missing
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: |
+          echo "::warning title=Edge Worker auto-deploy skipped::Add CLOUDFLARE_API_TOKEN in GitHub Actions Secrets to enable automated Edge Worker deploys and GEMINI_API_KEY secret sync."

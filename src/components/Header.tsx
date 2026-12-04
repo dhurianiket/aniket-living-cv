@@ -100,6 +100,7 @@ export function Header() {
             <a
               href="/Aniket_Dhuri_Executive_Resume.pdf"
               target="_blank"
+              rel="noopener noreferrer"
               download="Aniket_Dhuri_Executive_Resume.pdf"
               className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-all cursor-pointer shadow-[0_0_10px_rgba(212,175,55,0.15)]"
               title="Download Executive Resume (PDF)"
@@ -210,6 +211,7 @@ export function Header() {
             <a
               href="/Aniket_Dhuri_Executive_Resume.pdf"
               target="_blank"
+              rel="noopener noreferrer"
               download="Aniket_Dhuri_Executive_Resume.pdf"
               aria-label="Download Resume PDF"
               className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"

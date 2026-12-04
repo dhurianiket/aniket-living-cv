@@ -2,7 +2,7 @@ import { motion, Variants } from "motion/react";
 import { User, Cpu, Layers } from "lucide-react";
 import { useAppState } from "../AppStateContext";
 import { cn } from "../utils";
-import { SiGooglecloud } from 'react-icons/si';
+import { SiGooglecloud, SiNvidia } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 
 const FAST_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -75,15 +75,13 @@ export function About() {
               variants={slideUpItemVariants}
               className={cn("transition-colors duration-300 will-change-[transform,opacity] transform-gpu", (mode === "founder" || mode === "recruiter") && "text-brand-cyan")}
             >
-              As Chief Architect and Lead OTT Systems Engineer at <strong className="text-white">Deoyani Movies</strong>, I architected the company's official direct-to-consumer OTT streaming platform (<a href="https://www.deoyanimovies.com" target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline font-mono text-sm">deoyanimovies.com</a>). I engineered the complete video delivery pipeline using Bunny Stream CDN, Widevine and FairPlay cbcs CENC DRM, 30s sliding session concurrency heartbeats, live Razorpay TVOD monetization, and a multilingual studio AI concierge powered by Google Gemini 3.6 Flash.
+              As Chief Architect and Lead OTT Systems Engineer at <strong className="text-white">Deoyani Movies</strong>, I architected the company's official direct-to-consumer OTT streaming platform (<a href="https://www.deoyanimovies.com" target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:underline font-mono text-sm">deoyanimovies.com</a>). I engineered the complete video delivery pipeline using Bunny Stream encrypted CDN, Widevine and FairPlay cbcs CENC DRM, 30s sliding session concurrency heartbeats, live Razorpay TVOD monetization, and a multilingual studio AI concierge.
             </motion.p>
             <motion.p
               variants={slideUpItemVariants}
               className={cn("transition-colors duration-300 will-change-[transform,opacity] transform-gpu", mode === "founder" && "text-brand-cyan")}
             >
-              My health-tech endeavor is <strong className="text-white">Aegis Health AI</strong>, 
-              where I architected a full-stack platform transforming medical lab jargon into clear, structured insights using Google Gemini.
-              I managed everything from the responsive React frontend to the secure Firebase backend.
+              My flagship AI venture is <strong className="text-white">Aegis Health AI</strong> (<a href="https://aegishealthai.co.in" target="_blank" rel="noopener noreferrer" className="text-brand-cyan hover:underline font-mono text-sm">aegishealthai.co.in</a>), live in production v2.1 and officially backed by the <strong className="text-white">NVIDIA Inception Program</strong>, <strong className="text-white">Google for Startups Cloud Program</strong>, and <strong className="text-white">AWS Activate</strong>. I also architected <strong className="text-white">Anamika Tours</strong> (<a href="https://anamikatours.com" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline font-mono text-sm">anamikatours.com</a>), a quiet-luxury multilingual travel platform powered by Cloudflare Edge AI and interactive 3D visuals.
             </motion.p>
             <motion.p
               variants={slideUpItemVariants}
@@ -183,18 +181,22 @@ export function About() {
               className={cn("glass-panel p-6 rounded-2xl flex flex-col gap-4 transition-[border-color,box-shadow] duration-200 will-change-[transform,opacity] transform-gpu", mode === "founder" && "border-brand-amber/50 shadow-[0_0_20px_rgba(255,191,0,0.15)]")}
             >
               <div className="flex items-center gap-3">
-                <div title="Google Cloud" className="p-2 rounded-xl bg-white/5 border border-white/10 shrink-0 shadow-inner">
+                <div title="NVIDIA Inception Program" className="p-2 rounded-xl bg-white/5 border border-emerald-400/20 shrink-0 shadow-inner">
+                  {/* @ts-ignore - React 19 SVGAttributes typing issue */}
+                  <SiNvidia className="w-5 h-5 fill-current text-emerald-400" />
+                </div>
+                <div title="Google for Startups Cloud Program" className="p-2 rounded-xl bg-white/5 border border-white/10 shrink-0 shadow-inner">
                   {/* @ts-ignore - React 19 SVGAttributes typing issue */}
                   <SiGooglecloud className="w-5 h-5 fill-current text-white" />
                 </div>
-                <div title="Amazon Web Services" className="p-2 rounded-xl bg-white/5 border border-white/10 shrink-0 shadow-inner">
+                <div title="Amazon Web Services (AWS Activate)" className="p-2 rounded-xl bg-white/5 border border-white/10 shrink-0 shadow-inner">
                   {/* @ts-ignore - React 19 SVGAttributes typing issue */}
                   <FaAws className="w-5 h-5 fill-current text-white" />
                 </div>
               </div>
-              <h3 className="font-bold text-white text-xl">Cloud Resourcefulness</h3>
+              <h3 className="font-bold text-white text-xl">Cloud &amp; AI Backing</h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                Secured and leveraged Google Cloud and AWS Activate credits to bootstrap cloud infrastructure and ship production-ready systems with zero initial infrastructure overhead.
+                Accepted into NVIDIA Inception, Google for Startups Cloud Program, and AWS Activate — shipping hardened zero-leak multi-cloud systems with capital-efficient velocity.
               </p>
             </motion.div>
           </div>

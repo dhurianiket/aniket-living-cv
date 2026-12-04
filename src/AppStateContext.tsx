@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
 
 export type ViewMode = "default" | "recruiter" | "founder" | "creative";
-export type CaseStudyTopic = "aegis" | "deoyani";
+export type CaseStudyTopic = "aegis" | "deoyani" | "anamika";
 
 interface AppStateContextType {
   mode: ViewMode;
@@ -31,7 +31,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduceMotion(mediaQuery.matches);
-    
+
     const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
     mediaQuery.addEventListener("change", handler);
     return () => mediaQuery.removeEventListener("change", handler);
@@ -64,4 +64,3 @@ export function useAppState() {
   if (!context) throw new Error("useAppState must be used within AppStateProvider");
   return context;
 }
-

@@ -3,27 +3,27 @@ import { Experience, Project, PromptChip, Skill, Certification } from "./types";
 export const skillsData: Skill[] = [
   {
     id: "s1",
-    name: "Frontend UI/UX",
+    name: "Frontend UI/UX & Spatial Web",
     category: "AI / Development",
-    description: "Building responsive architectures with modern and standard web technologies.",
-    tools: ["HTML", "CSS", "Bootstrap", "React", "Tailwind CSS"],
-    level: 90,
+    description: "Building high-craft responsive web architectures with React 19, interactive geospatial maps, smooth motion, and strict accessibility.",
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "MapLibre GL", "Motion / GSAP"],
+    level: 94,
   },
   {
     id: "s2",
-    name: "Backend & CMS",
+    name: "Edge Cloud & Backend Systems",
     category: "AI / Development",
-    description: "Designing database structures and managing content platforms.",
-    tools: ["PHP", "MySQL", "WordPress", "Firebase"],
-    level: 80,
+    description: "Architecting serverless APIs, zero-leak AI gateways, real-time NoSQL ledgers, and hardened cloud deployments.",
+    tools: ["Cloudflare Workers", "Firebase & Firestore", "Cloud Functions", "Google Cloud", "PHP & MySQL"],
+    level: 88,
   },
   {
     id: "s3",
-    name: "AI Generalist & Vibe Coding",
+    name: "AI Generalist & Multi-Agent Systems",
     category: "AI / Development",
-    description: "Orchestrating multi-agent systems, multimodal generative models, and LLM production pipelines.",
-    tools: ["Google Gemini", "Claude", "Multi-Agent Orchestration", "AI Video & Voice", "Generative AI", "Vibe Coding"],
-    level: 95,
+    description: "Orchestrating multi-agent workflows, grounded medical & enterprise retrieval, multimodal models, and zero-leak edge AI gateways.",
+    tools: ["Google Gemini", "Vertex AI & Discovery Engine", "Claude (AWS Bedrock)", "NVIDIA NIM", "Multi-Agent Orchestration", "Vibe Coding"],
+    level: 96,
   },
   {
     id: "s9",
@@ -35,42 +35,42 @@ export const skillsData: Skill[] = [
   },
   {
     id: "s4",
-    name: "Cybersecurity",
+    name: "Application Security & Zero-Leak Edge",
     category: "Automation / Systems",
-    description: "Security assessment, token verification, and vulnerability testing.",
-    tools: ["Ethical Hacking", "Web VAPT", "OWASP", "HMAC-SHA256 Auth"],
-    level: 80,
+    description: "Zero-client-secret architecture, OWASP hardening, RS256 JWT edge verification, HMAC-SHA256 auth, and India DPDP-aligned isolation.",
+    tools: ["OWASP / Web VAPT", "Zero-Leak Edge Proxies", "HMAC-SHA256 Auth", "RS256 JWT & CSP", "GitGuardian / CI Gates"],
+    level: 88,
   },
   {
     id: "s5",
     name: "Video Editing & Post-Production",
     category: "Multimedia / Design",
-    description: "High-end cinematic video editing, color grading, motion graphics, and theatrical mastering.",
-    tools: ["Adobe Premiere Pro", "Adobe After Effects", "DaVinci Resolve", "Video Mastering"],
+    description: "High-end cinematic video editing, 4K color grading, motion graphics, audio restoration, and theatrical mastering.",
+    tools: ["Adobe Premiere Pro", "Adobe After Effects", "DaVinci Resolve 4K", "CBFC Mastering"],
     level: 95,
   },
   {
     id: "s6",
     name: "Graphic Design & Animation",
     category: "Multimedia / Design",
-    description: "Crafting compelling visual narratives, animations, and vector graphics.",
-    tools: ["Adobe Photoshop", "Adobe Illustrator", "Animation"],
+    description: "Crafting compelling visual narratives, editorial brand systems, motion reels, and vector graphics.",
+    tools: ["Adobe Photoshop", "Adobe Illustrator", "Motion Design"],
     level: 90,
   },
   {
     id: "s7",
-    name: "3D Modeling",
+    name: "3D Modeling & Dioramas",
     category: "Multimedia / Design",
-    description: "Creating 3D environments, assets, and visual effects.",
-    tools: ["Blender 3D", "Cinema 4D"],
-    level: 80,
+    description: "Creating 3D environments, custom Blender diorama assets for interactive web platforms, and visual effects.",
+    tools: ["Blender 3D", "Cinema 4D", "3D Web Pipelines"],
+    level: 84,
   },
   {
     id: "s8",
     name: "Growth & Digital Strategy",
     category: "Marketing / Growth",
-    description: "Content distribution, search engine architecture, and multi-channel audience scaling.",
-    tools: ["YouTube Studio", "Digital Marketing", "SEO", "Analytics"],
+    description: "Content distribution, search engine architecture, omni-channel launches, and multi-channel audience scaling.",
+    tools: ["YouTube Studio", "Technical SEO", "Digital Marketing", "Analytics"],
     level: 88,
   },
 ];
@@ -78,31 +78,45 @@ export const skillsData: Skill[] = [
 export const experienceData: Experience[] = [
   {
     id: "e1",
-    role: "Founder & Lead Developer",
+    role: "Founder & Lead Architect",
     company: "Aegis Health AI",
-    location: "India",
+    location: "India • aegishealthai.co.in",
     duration: "May 2026 - Present",
     highlights: [
-      "Architected and developed a full-stack platform transforming raw medical lab reports into structured, patient-friendly summaries using Gemini models.",
-      "Built a secure, real-time backend with Firebase and designed a responsive, interactive React/Vite frontend.",
-      "Led end-to-end product design, bridging technical implementation with healthcare informatics."
+      "Founded and shipped Aegis Health AI v2.1 live in production (aegishealthai.co.in) — a clinical-grade health intelligence & diagnostic copilot transforming complex medical lab reports and longitudinal biomarkers into structured 3-Tier SBAR insights.",
+      "Earned official startup admission and cloud backing from the NVIDIA Inception Program (Nov 2026), Google for Startups Cloud Program (Nov 2026), and AWS Activate (Jun 2026).",
+      "Engineered Spotlight Clinical Protocol Search (Cmd+K) via Google Cloud GenAI App Builder / Discovery Engine, autonomous multi-agent reasoning on Vertex AI (Gemini, Claude via AWS Bedrock, NVIDIA NIM), and an NLM RxNorm drug-interaction matrix.",
+      "Hardened security with a zero-leak Cloudflare Edge AI Gateway (RS256 Firebase JWT verification, zero client-side API keys, automated CI secret guards) and India DPDP Act 2023 per-user Firestore isolation."
     ],
-    icons: ["google", "aws"]
+    icons: ["nvidia", "google", "aws"]
   },
   {
     id: "e2",
     role: "Chief Architect, Lead OTT Systems Engineer & Sr. Video Editor",
     company: "Deoyani Movies Pvt Ltd",
-    location: "Mumbai, India",
+    location: "Mumbai, India • deoyanimovies.com",
     duration: "Jun 2024 - Present",
     highlights: [
-      "Architected, developed, and launched the official Deoyani Movies OTT streaming portal (deoyanimovies.com) powered by React 19, Firebase Firestore, and Bunny.net Stream CDN.",
+      "Architected, developed, and launched the official Deoyani Movies OTT streaming portal (deoyanimovies.com) powered by React 19, Firebase Firestore, Capacitor Mobile, and Bunny Stream encrypted CDN.",
       "Engineered TVOD pay-per-movie monetization (₹25 / 72-hour rental) and VIP cinema passes with live Razorpay gateway integration, cryptographic HMAC-SHA256 webhook verification, and idempotent ledgering.",
       "Constructed zero-trust anti-piracy defenses: ephemeral HMAC-SHA256 signed playback tokens (10m TTL), Shaka Multi-DRM (Widevine L3/L1 & Apple FairPlay cbcs CENC), 30s sliding session concurrency locks (2-device cap), and mobile app-switcher privacy blanking.",
-      "Integrated Google Cloud Agent Platform / Gemini 3.6 Flash AI service for smart catalog search, studio trivia, and multilingual conversational concierge (Marathi, Hindi, English).",
-      "Directed end-to-end post-production, digital mastering, color grading, and promotional trailer editing for landmark films (Matru Devo Bhavah, Bindhast, Chimani Pakhar), scaling digital reach via YouTube SEO."
+      "Integrated multilingual Google Cloud / Gemini AI concierge for smart catalog discovery, studio trivia, and conversational support across Marathi, Hindi, and English.",
+      "Directed end-to-end post-production, 4K DaVinci Resolve color grading, audio restoration, and trailer editing for landmark films (Matru Devo Bhavah, Bindhast, Chimani Pakhar), scaling digital reach via YouTube SEO."
     ],
     icons: ["google", "aws"]
+  },
+  {
+    id: "e5",
+    role: "Product Architect, Full-Stack AI Engineer & Operations Lead",
+    company: "Anamika Tours",
+    location: "Mumbai, India • anamikatours.com",
+    duration: "Jan 2018 - Present",
+    highlights: [
+      "Architected and launched the Anamika Tours quiet-luxury digital travel platform (anamikatours.com) in 2026 on React 19, Vite, Tailwind CSS v4, Cloudflare Pages, and a hardened Cloudflare Edge Worker.",
+      "Built a multilingual AI Travel Concierge (English, Hindi/Hinglish, Marathi), collaborative Family Trip Rooms, transparent INR/GST/TCS pricing breakdown, interactive MapLibre & Blender 3D visuals, and an India DPDP-aligned Traveler Vault.",
+      "Directed cross-state expedition logistics, senior-comfort sacred pilgrimage circuits, group tour operations, and contingency planning since 2018."
+    ],
+    icons: ["cloudflare", "google"]
   },
   {
     id: "e3",
@@ -111,9 +125,9 @@ export const experienceData: Experience[] = [
     location: "Dubai - UAE, Virtual",
     duration: "Dec 2021 - May 2024",
     highlights: [
-      "Edited music videos and worked on audio quality improvements in existing videos.",
-      "Managed content for the app and transcribed files for the platform.",
-      "Uploaded and managed content on AWS servers for global distribution."
+      "Edited commercial music videos and directed audio spectral restoration across global Middle Eastern and South Asian releases.",
+      "Managed app content pipelines, localization subtitles, and transcription workflows.",
+      "Deployed and managed high-bitrate media assets on AWS cloud infrastructure for global distribution."
     ],
     icons: ["aws"]
   },
@@ -124,87 +138,76 @@ export const experienceData: Experience[] = [
     location: "Delhi, Virtual",
     duration: "May 2021 - Aug 2021",
     highlights: [
-      "Took raw footage shot by a film crew and director and turned it into the final cohesive video or film.",
-      "Followed outlines, scripts, or shot lists to assemble footage.",
-      "Inputted graphics to enhance footage and final video quality."
-    ]
-  },
-  {
-    id: "e5",
-    role: "Travel & Tourism Manager",
-    company: "Anamika Tours",
-    location: "Mumbai",
-    duration: "Jan 2018 - Present",
-    highlights: [
-      "Planned and conducted long distance expeditions, travel, and tours for groups or individuals.",
-      "Ensured travel ran smoothly from venue to venue without issues.",
-      "Verified the quality and amount of equipment prior to expeditions."
+      "Transformed raw field footage shot by film crews and directors into cohesive humanitarian documentaries and public medical awareness campaigns.",
+      "Executed script-to-screen editorial assembly, motion graphics integration, and broadcast finishing."
     ]
   }
 ];
 
 export const projectsData: Project[] = [
   {
+    id: "p1",
+    title: "Aegis Health AI",
+    shortDesc: "Clinical-grade multi-agent health intelligence platform (v2.1 Live).",
+    problem: "Patients and families struggle to decode jargon-heavy lab reports, track biomarker trajectories, check drug interactions, and access verified clinical guidelines without anxiety.",
+    solution: "Built a live production platform combining Spotlight Clinical Protocol Search (Google Cloud Discovery Engine), autonomous multi-agent reasoning (Vertex AI, Gemini, Claude via AWS Bedrock, NVIDIA NIM), 3-Tier SBAR progressive disclosure, NLM RxNorm interaction matrix, and a zero-leak Cloudflare Edge AI Gateway with India DPDP isolation.",
+    result: "Live 24/7 at aegishealthai.co.in — officially accepted into NVIDIA Inception (Nov 2026), Google for Startups Cloud Program (Nov 2026), and AWS Activate (Jun 2026).",
+    tools: ["React 19", "Cloudflare Edge", "Vertex AI & Gemini", "Discovery Engine", "NVIDIA NIM", "Firebase", "DPDP Security"],
+    category: "Full-Stack AI",
+    link: "https://aegishealthai.co.in"
+  },
+  {
     id: "p0",
     title: "Deoyani Movies OTT Platform",
     shortDesc: "Enterprise Web & Mobile OTT Streaming Architecture.",
     problem: "Regional film production houses suffer from opaque 3rd-party aggregator rev-shares, video piracy, and lack of direct audience monetization.",
-    solution: "Engineered a production-grade Web/Mobile OTT platform featuring Bunny Stream encrypted CDN delivery, live Razorpay TVOD (₹25/72hr) & VIP cinema passes, Zero-Trust expiring HMAC tokens, Multi-DRM (Widevine/FairPlay cbcs), 30s sliding concurrency locks, and an integrated multilingual Gemini 3.6 Flash AI concierge.",
-    result: "Successfully launched live at deoyanimovies.com, monetizing premier banner catalog films (Bindhast, Matru Devo Bhavah, Chimani Pakhar) with sub-second time-to-first-frame and zero-piracy stream protection.",
-    tools: ["React 19", "Bunny Stream CDN", "Multi-DRM", "Razorpay TVOD", "Firebase Firestore", "Google Gemini 3.6 Flash", "Capacitor Mobile"],
+    solution: "Engineered a production-grade Web/Mobile OTT platform featuring Bunny Stream encrypted CDN delivery, live Razorpay TVOD (₹25/72hr) & VIP cinema passes, Zero-Trust expiring HMAC tokens, Multi-DRM (Widevine/FairPlay cbcs), 30s sliding concurrency locks, and an integrated multilingual Gemini AI concierge.",
+    result: "Live in production at deoyanimovies.com, monetizing premier banner catalog films (Bindhast, Matru Devo Bhavah, Chimani Pakhar) with sub-second time-to-first-frame and zero-piracy stream protection.",
+    tools: ["React 19", "Bunny Stream CDN", "Multi-DRM", "Razorpay TVOD", "Firebase Firestore", "Google Gemini", "Capacitor Mobile"],
     category: "Full-Stack Media",
     link: "https://www.deoyanimovies.com"
   },
   {
+    id: "p6",
+    title: "Anamika Tours",
+    shortDesc: "Quiet-Luxury AI travel & pilgrimage platform across India & global hubs.",
+    problem: "Multi-generational Indian families and senior pilgrims face cluttered OTA portals, opaque hidden fees, and zero dietary or pacing clarity when planning domestic and budget-luxury international tours.",
+    solution: "Architected an editorial quiet-luxury web platform with 3 curated pillars (India Beauty, Sacred Pilgrimage Luxury, Foreign Trending), a multilingual EN/HI/MR Edge AI Concierge on Cloudflare Workers, interactive MapLibre maps & Blender 3D dioramas, collaborative Family Trip Rooms, transparent INR/GST/TCS math, and a DPDP-aligned Traveler Vault.",
+    result: "Shipped live at anamikatours.com with zero client-side secret exposure, first-party Firebase Auth reverse proxy, and sub-180 KB initial JS payload.",
+    tools: ["React 19", "Cloudflare Workers & Pages", "Edge Gemini AI", "MapLibre GL", "Blender 3D", "Firebase Auth", "Tailwind CSS v4"],
+    category: "Full-Stack AI",
+    link: "https://anamikatours.com"
+  },
+  {
     id: "p5",
     title: "ArthaDesk",
-    shortDesc: "Offline-first distributor billing & management.",
-    problem: "FMCG wholesalers face severe connectivity issues making cloud-dependent billing systems unreliable and slow.",
-    solution: "Designed an offline-first billing & management software with fast desktop deployment and operational reliability.",
-    result: "Enabled fast, resilient billing for wholesalers without depending on constant internet connectivity.",
-    tools: ["Electron", "React", "Local DB", "Tailwind CSS"],
-    category: "Full-Stack",
+    shortDesc: "Offline-first distributor billing & inventory ERP.",
+    problem: "FMCG wholesalers in rural and semi-urban regions face frequent connectivity drops that make cloud-only billing systems unreliable and slow.",
+    solution: "Designed an offline-first desktop billing & inventory management application built with Electron, React, and an embedded local SQLite database with background cloud synchronization.",
+    result: "Enabled uninterrupted, zero-downtime billing and stock reconciliation for wholesalers regardless of internet stability.",
+    tools: ["Electron", "React", "Local SQLite DB", "Tailwind CSS", "Cloud Run"],
+    category: "Systems",
     link: "https://arthadesk-distributor-billing-management-software-896741049937.asia-southeast1.run.app/"
   },
   {
-    id: "p1",
-    title: "Aegis Health AI",
-    shortDesc: "LLM-powered healthcare platform.",
-    problem: "Medical lab reports are confusing, jargon-heavy, and difficult for non-experts to interpret.",
-    solution: "A secure web app that ingests raw lab data and uses Google Gemini to generate structured, easy-to-read health summaries.",
-    result: "Developed MVP with full-stack architecture (React + Firebase), currently testing with early users.",
-    tools: ["React", "Firebase", "Google Gemini", "Tailwind CSS"],
-    category: "Full-Stack AI",
-  },
-  {
     id: "p2",
-    title: "Cinematic Showreel",
-    shortDesc: "High-end post-production portfolio.",
-    problem: "Brands needed dynamic, high-retention video content to cut through social media noise.",
-    solution: "Produced, edited, and sound-designed a series of high-impact narrative cuts and commercial edits.",
-    result: "Increased client engagement metrics and secured retainer contracts.",
-    tools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
+    title: "Cinematic 4K Theatrical Showreel",
+    shortDesc: "High-end theatrical post-production & 4K mastering portfolio.",
+    problem: "Film banners and global brands needed theatrical-grade 4K remastering, color science, and high-retention visual storytelling to stand out across cinemas and digital channels.",
+    solution: "Directed 4K DaVinci Resolve color grading, spectral audio restoration, motion title systems, CBFC-compliant masters, and promotional trailers.",
+    result: "Delivered landmark Marathi, Hindi, and Bhojpuri film masters and secured multi-year creative retainers across Mumbai and Dubai.",
+    tools: ["DaVinci Resolve 4K", "Premiere Pro", "After Effects", "CBFC Mastering"],
     category: "Creative",
   },
   {
     id: "p3",
-    title: "SEO Growth Engine",
-    shortDesc: "Organic traffic acceleration.",
-    problem: "A client was plateauing in competitive search rankings and YouTube discoverability.",
-    solution: "Implemented a systemic content architecture, metadata optimization, and targeted link-building strategy.",
-    result: "Achieved significant uplift in organic impressions and multi-channel subscriber growth.",
-    tools: ["Ahrefs", "Google Analytics", "YouTube Studio"],
+    title: "SEO & Omni-Channel Growth Engine",
+    shortDesc: "Organic traffic acceleration & automated launch media pipelines.",
+    problem: "Production houses and early startups plateaued in competitive search rankings, YouTube discoverability, and consistent multi-platform publishing.",
+    solution: "Implemented technical SEO, metadata systems, YouTube Studio optimization, and programmatic multi-format launch asset pipelines.",
+    result: "Delivered sustained uplift in organic impressions, multi-channel subscriber growth, and rapid product launch velocity.",
+    tools: ["Technical SEO", "YouTube Studio", "Google Analytics", "Launch Automation"],
     category: "Growth",
-  },
-  {
-    id: "p4",
-    title: "Workflow Automation Hub",
-    shortDesc: "Internal operations optimization.",
-    problem: "Administrative and content distribution tasks were consuming 15+ hours a week.",
-    solution: "Built a network of automated pipelines connecting CRM, email, and social publishing platforms.",
-    result: "Reclaimed ~15 hours/week, allowing a shift to high-leverage creative work.",
-    tools: ["Zapier", "Make", "REST APIs"],
-    category: "Systems",
   }
 ];
 
@@ -212,72 +215,57 @@ export const assistantPrompts: PromptChip[] = [
   {
     id: "a_who_is_aniket",
     text: "Who is Aniket Dhuri?",
-    response: "Aniket Dhuri is a Product Manager, AI Generalist, Chief OTT Architect, and Senior Video Editor with 5+ years of experience across Mumbai and Dubai. He architected the enterprise streaming OTT platform for Deoyani Movies Pvt Ltd (deoyanimovies.com) with Zero-Trust Multi-DRM, founded Aegis Health AI with multimodal report parsing, built ArthaDesk offline-first ERP, and directed 4K theatrical color grading and video editing for major films."
+    response: ""
   },
   {
-    id: "a_deoyani",
-    text: "What is Deoyani Movies OTT?",
-    response: "Deoyani Movies OTT (deoyanimovies.com) is an enterprise-grade Web & Mobile OTT platform I architected and developed for Deoyani Movies Pvt Ltd. It features Bunny Stream CDN, Widevine/FairPlay cbcs DRM, live Razorpay TVOD monetization, 30s sliding concurrency heartbeats, and a multilingual Gemini 3.6 Flash AI concierge."
-  },
-  {
-    id: "a_ai_generalist",
-    text: "What is an AI Generalist?",
-    response: "As an AI Generalist, I operate across the full spectrum of applied AI: from multi-agent orchestration (Aegis Health AI) and LLM prompting/fine-tuning (Gemini, Claude, Llama) to multimodal AI workflows (AI video, voice synthesis, generative vision) and full-stack integration into hardened production software."
-  },
-  {
-    id: "a_drm",
-    text: "How does the OTT DRM work?",
-    response: "The Deoyani OTT video pipeline enforces Zero-Trust security: short-lived HMAC-SHA256 signed playback URLs (10-minute TTL), Shaka Multi-DRM with Widevine (Google) and FairPlay (Apple) AES-128 cbcs CENC encryption, 30-second sliding-window session heartbeats capping active devices to 2, and mobile app-switcher privacy blanking."
-  },
-  {
-    id: "a_survival",
-    text: "Survival Rate Guide",
-    response: "" // Handled dynamically in NLP match
-  },
-  {
-    id: "a_playbook",
-    text: "Multi-Agent Playbook",
-    response: "" // Handled dynamically in NLP match
+    id: "a_aegis",
+    text: "Tell me about Aegis Health AI",
+    response: ""
   },
   {
     id: "a_milestones",
     text: "Startup Milestones",
-    response: "" // Handled dynamically in NLP match
+    response: ""
+  },
+  {
+    id: "a_anamika",
+    text: "What is Anamika Tours?",
+    response: ""
+  },
+  {
+    id: "a_deoyani",
+    text: "What is Deoyani Movies OTT?",
+    response: ""
+  },
+  {
+    id: "a_drm",
+    text: "How does the OTT DRM work?",
+    response: ""
+  },
+  {
+    id: "a_security",
+    text: "How is this site secured?",
+    response: ""
+  },
+  {
+    id: "a_ai_generalist",
+    text: "What is an AI Generalist?",
+    response: ""
   },
   {
     id: "a_arthadesk",
     text: "What is ArthaDesk?",
-    response: "ArthaDesk is an offline-first distributor billing & management software for FMCG wholesalers. Built with React and an embedded local DB, it solves severe connectivity issues in rural areas."
+    response: ""
   },
   {
-    id: "a1",
-    text: "What can he build?",
-    response: "I am a Product Manager, AI Generalist, and Chief Architect. I build full-stack web applications, AI-integrated platforms (like Aegis Health AI), enterprise OTT streaming systems (like Deoyani Movies OTT), and complex workflow automations. I handle frontend architecture (React/TS), backend setup (Firebase), and LLM integrations (Gemini)."
-  },
-  {
-    id: "a2",
-    text: "Show healthcare work.",
-    response: "My main product is Aegis Health AI—a platform that takes complex medical lab reports and uses Google Gemini to extract, structure, and summarize the data so it's easy for patients to understand. It's built securely with React and Firebase."
-  },
-  {
-    id: "a3",
-    text: "Is he good for startups?",
-    response: "Yes. Being a solo founder myself, I understand how to go from 0 to 1 quickly without sacrificing architecture. I know how to balance shipping MVPs fast, maintaining clean codebases, and iterating based on user feedback."
-  },
-  {
-    id: "a4",
+    id: "a_creative",
     text: "What creative work has he done?",
-    response: "I have years of experience as a Senior Video Editor and Creative Director across Mumbai and Dubai. I create cinematic commercials, high-retention social content, and motion graphics. My work bridges strong visual storytelling with digital marketing strategies."
+    response: ""
   },
   {
-    id: "a5",
-    text: "Can he help with AI products?",
-    response: "Absolutely. As an AI Generalist, I specialize in integrating LLMs into practical tools. Whether you need an intelligent assistant, complex data parser, or automated insights engine, I know how to prompt, orchestrate, and deploy AI models reliably into production."
-  },
-  {
-    id: "a6",
-    text: "Where is he based?",
-    response: "I am based in India. I operate globally, building remote AI systems, robust full-stack applications, and scaling digital platforms for modern audiences."
+    id: "a_resume",
+    text: "Download Resume",
+    response: ""
   }
 ];
 
@@ -347,7 +335,7 @@ export const certificationsData: Certification[] = [
   {
     id: "c8",
     name: "Advance Video Editing",
-    issuer: "Editor Squad Media Ptv Ltd",
+    issuer: "Editor Squad Media Pvt Ltd",
     duration: "Jan 2020 - Mar 2020",
     details: "Essentials of Video Shooting and Editing, Premiere Pro, Audio Editing, and Green Screen Editing & Exporting.",
     icon: "video"

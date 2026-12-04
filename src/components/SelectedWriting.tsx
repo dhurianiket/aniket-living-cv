@@ -361,7 +361,7 @@ export function SelectedWriting() {
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <span className="text-xs font-mono px-3 py-1.5 bg-white/5 border border-white/10 text-brand-green flex items-center gap-1.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-green animat-pulse" /> RPM Safe
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" /> RPM Safe
             </span>
             <span className="text-xs font-mono px-3 py-1.5 bg-white/5 border border-white/10 text-brand-cyan flex items-center gap-1.5 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan" /> TPM Safe
@@ -495,6 +495,7 @@ export function SelectedWriting() {
                             href={prov.source}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={`Open ${prov.name} official rate limits documentation`}
                             className="p-1.5 rounded-md hover:bg-white/5 hover:text-white inline-block text-gray-500 transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -651,7 +652,7 @@ export function SelectedWriting() {
         </div>
 
         {/* Section 5: Golden Zero-Cost Stack Configulator */}
-        <div id="survival-guide" className="glass-panel p-6 sm:p-8 rounded-2xl border border-brand-green/20 bg-gradient-to-br from-brand-green/5 via-brand-black/40 to-brand-cyan/5 relative overflow-hidden flex flex-col gap-6">
+        <div id="golden-stack" className="glass-panel p-6 sm:p-8 rounded-2xl border border-brand-green/20 bg-gradient-to-br from-brand-green/5 via-brand-black/40 to-brand-cyan/5 relative overflow-hidden flex flex-col gap-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <span className="font-mono text-[10px] text-brand-green bg-brand-green/10 px-2.5 py-1 rounded inline-block uppercase tracking-wider">
@@ -666,7 +667,7 @@ export function SelectedWriting() {
             </div>
 
             <div className="shrink-0 p-6 bg-black/40 border border-white/10 rounded-xl space-y-2 text-center text-xs font-mono min-w-[220px]">
-              <span className="text-gray-400 block tracking-widest uppercase text-[9px]">TOTAL FREE THRUPUT</span>
+              <span className="text-gray-400 block tracking-widest uppercase text-[9px]">TOTAL FREE THROUGHPUT</span>
               <div className="text-4xl font-display font-extrabold text-brand-green tracking-tight">
                 ~1,600
               </div>

@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { experienceData } from "../data";
 import { useAppState } from "../AppStateContext";
-import { SiGooglecloud } from 'react-icons/si';
+import { SiGooglecloud, SiNvidia, SiCloudflare } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
 
 const FAST_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -39,10 +39,10 @@ export function ExperienceTimeline() {
             Experience <span className="text-gradient-violet">Timeline</span>
           </h2>
           <p className="text-gray-400 font-mono text-xs sm:text-sm max-w-lg mx-auto">
-            A progression across enterprise streaming systems, applied AI platforms, and cinematic post-production.
+            A progression across clinical multi-agent AI, zero-trust OTT streaming, edge travel platforms, and cinematic post-production.
           </p>
         </motion.div>
-        
+
         <div ref={timelineContainerRef} className="space-y-12 relative">
           {/* Static dim background track */}
           <div
@@ -65,7 +65,7 @@ export function ExperienceTimeline() {
             const initialX = reduceMotion ? 0 : isOdd ? -20 : 20;
 
             return (
-              <motion.div 
+              <motion.div
                 key={exp.id}
                 initial={
                   reduceMotion
@@ -84,7 +84,7 @@ export function ExperienceTimeline() {
                 <div className="flex items-center justify-center w-10 h-10 rounded-full border border-brand-cyan/30 bg-brand-black shadow-[0_0_15px_rgba(138,43,226,0.35)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10 group-hover:border-brand-cyan transition-colors duration-200">
                   <div className="w-2.5 h-2.5 rounded-full bg-brand-cyan/80 group-hover:bg-brand-cyan group-hover:shadow-[0_0_10px_#00f0ff] transition-colors duration-200" />
                 </div>
-                
+
                 {/* Card */}
                 <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-panel p-6 rounded-xl hover:border-brand-cyan/25 transition-colors duration-200">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
@@ -93,7 +93,7 @@ export function ExperienceTimeline() {
                       {exp.duration}
                     </span>
                   </div>
-                  <div className="text-sm font-mono text-gray-400 mb-4 flex items-center gap-2">
+                  <div className="text-sm font-mono text-gray-400 mb-4 flex flex-wrap items-center gap-2">
                     <span className="text-white">{exp.company}</span>
                     {exp.location && (
                       <>
@@ -102,17 +102,29 @@ export function ExperienceTimeline() {
                       </>
                     )}
                     {exp.icons && exp.icons.length > 0 && (
-                      <div className="flex items-center gap-2 ml-auto">
+                      <div className="flex items-center gap-1.5 ml-auto">
+                        {exp.icons.includes("nvidia") && (
+                          <div title="NVIDIA Inception Program" className="p-1 rounded bg-white/5 border border-emerald-400/20 shrink-0 flex items-center justify-center">
+                            {/* @ts-ignore - React 19 SVGAttributes typing issue */}
+                            <SiNvidia className="w-4 h-4 fill-current text-emerald-400" />
+                          </div>
+                        )}
                         {exp.icons.includes("google") && (
-                          <div title="Google Cloud" className="p-1 rounded bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
+                          <div title="Google Cloud / Google for Startups" className="p-1 rounded bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
                             {/* @ts-ignore - React 19 SVGAttributes typing issue */}
                             <SiGooglecloud className="w-4 h-4 fill-current text-white" />
                           </div>
                         )}
                         {exp.icons.includes("aws") && (
-                          <div title="Amazon Web Services" className="p-1 rounded bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
+                          <div title="Amazon Web Services (AWS Activate)" className="p-1 rounded bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
                             {/* @ts-ignore - React 19 SVGAttributes typing issue */}
                             <FaAws className="w-4 h-4 fill-current text-white" />
+                          </div>
+                        )}
+                        {exp.icons.includes("cloudflare") && (
+                          <div title="Cloudflare Workers & Pages" className="p-1 rounded bg-white/5 border border-orange-400/20 shrink-0 flex items-center justify-center">
+                            {/* @ts-ignore - React 19 SVGAttributes typing issue */}
+                            <SiCloudflare className="w-4 h-4 fill-current text-orange-400" />
                           </div>
                         )}
                       </div>

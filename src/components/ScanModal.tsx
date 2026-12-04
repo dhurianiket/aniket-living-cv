@@ -6,28 +6,28 @@ import { X, CheckCircle2, ScanFace, Target, Zap, Briefcase } from "lucide-react"
 
 const scanData = {
   default: {
-    summary: "Aniket is a solo founder, AI Generalist, and Chief Architect who builds intelligent systems, enterprise streaming architectures, and premium digital products.",
-    strengths: ["Full-Stack Architecture", "AI Generalist & LLMs", "OTT Streaming & DRM", "Creative Direction"],
-    roles: ["AI Generalist", "Chief OTT Architect", "Product Manager", "Founding Engineer"],
-    projectTypes: ["Enterprise OTT Streaming", "AI-Integrated Platforms", "Healthcare IT Systems", "Interactive SaaS"]
+    summary: "Aniket is a founder, AI Generalist, and Chief Architect shipping NVIDIA Inception & Google for Startups backed clinical AI (Aegis Health AI), zero-trust OTT streaming (Deoyani Movies), and edge AI travel platforms (Anamika Tours).",
+    strengths: ["Multi-Agent AI & Edge Cloud", "OTT Streaming & Multi-DRM", "Zero-Leak App Security", "4K Creative Direction"],
+    roles: ["AI Generalist", "Chief Architect", "Product Manager", "Founding Engineer"],
+    projectTypes: ["Clinical & Enterprise AI", "Enterprise OTT Streaming", "Cloudflare Edge Platforms", "Interactive 3D SaaS"]
   },
   recruiter: {
-    summary: "Aniket is a versatile technical architect, AI Generalist, and digital strategist with a proven track record of shipping end-to-end commercial products.",
-    strengths: ["Full-Stack & CDN Architecture", "AI Agent Pipelines", "Cross-Functional Leadership", "Rapid Prototyping"],
-    roles: ["AI Generalist", "Chief Architect", "Full-Stack Engineer", "Product Manager"],
-    projectTypes: ["Web & Mobile OTT Portals", "SaaS Platforms", "AI Microservices", "Internal Tooling"]
+    summary: "Aniket is a full-stack technical architect and AI Generalist with a verified track record launching production revenue platforms across HealthTech, OTT Media, and TravelTech.",
+    strengths: ["React 19 & Cloudflare Edge", "Vertex AI / Gemini / NIM", "Zero-Leak Security & CI", "Cross-Functional Leadership"],
+    roles: ["AI Generalist", "Chief Architect", "Full-Stack Engineer", "Technical Product Manager"],
+    projectTypes: ["Web & Mobile OTT Portals", "Multi-Agent AI Apps", "Hardened Edge Gateways", "Consumer SaaS"]
   },
   founder: {
-    summary: "Aniket is a fellow builder and technical co-founder who balances architecture and velocity, leveraging AI to construct scalable, defensible products.",
-    strengths: ["0-to-1 Architecture", "AI Generalist Execution", "Payment & DRM Workflows", "Product Strategy"],
-    roles: ["Technical Co-Founder", "Chief Architect", "Founding Engineer", "Lead Developer"],
-    projectTypes: ["0-to-1 Startups", "OTT Streaming & Monetization", "Healthcare IT Platforms", "LLM Systems"]
+    summary: "Aniket is a 0-to-1 technical founder accepted into NVIDIA Inception, Google for Startups, and AWS Activate — balancing architectural rigor, security, and rapid shipping velocity.",
+    strengths: ["0-to-1 Product Architecture", "Multi-Cloud Startup Scaling", "Payment & DRM Pipelines", "India DPDP & Security"],
+    roles: ["Technical Co-Founder", "Chief Architect", "Founding Engineer", "AI Systems Lead"],
+    projectTypes: ["0-to-1 AI Startups", "OTT Streaming & TVOD", "HealthTech Informatics", "Edge AI Gateways"]
   },
   creative: {
-    summary: "Aniket seamlessly bridges cinematic post-production and senior video editing with modern frontend engineering to craft hardened, high-retention experiences.",
-    strengths: ["Cinematic Storytelling", "Senior Video Editing", "UI/UX Motion Design", "Growth & YouTube SEO"],
+    summary: "Aniket bridges 5+ years of 4K theatrical post-production and DaVinci Resolve color grading with modern React, GSAP, MapLibre, and Blender 3D engineering.",
+    strengths: ["4K Theatrical Mastering", "Senior Video Editing", "Blender 3D & UI Motion", "Omni-Channel Growth"],
     roles: ["Creative Technologist", "Sr. Video Editor", "Post-Production Lead", "Design Engineer"],
-    projectTypes: ["Theatrical OTT Platforms", "Cinematic Commercials", "Marketing Growth Engines", "Media Portfolios"]
+    projectTypes: ["Theatrical OTT Platforms", "Quiet-Luxury Brand Sites", "Launch Reels & Trailers", "3D Web Experiences"]
   }
 };
 
@@ -39,23 +39,30 @@ export function ScanModal() {
   useEffect(() => {
     if (isScanModalOpen) {
       recordScan(mode, JSON.stringify(scanData[mode]));
-      
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") setScanModalOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+
       if (reduceMotion) {
         setScanning(false);
-        return;
+        return () => window.removeEventListener("keydown", handleKeyDown);
       }
       setScanning(true);
       const t = setTimeout(() => setScanning(false), 2000);
-      return () => clearTimeout(t);
+      return () => {
+        clearTimeout(t);
+        window.removeEventListener("keydown", handleKeyDown);
+      };
     }
-  }, [isScanModalOpen, mode, reduceMotion]);
+  }, [isScanModalOpen, mode, reduceMotion, recordScan, setScanModalOpen]);
 
   const data = scanData[mode];
 
   return (
     <AnimatePresence>
       {isScanModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4">
+        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-label="Profile Analysis">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

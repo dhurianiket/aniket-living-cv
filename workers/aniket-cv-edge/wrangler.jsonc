@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aniket-cv-edge",
+  "account_id": "ca163e8753d019d7dfa1937535d7ea57",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "enable_request_signal"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "routes": [
+    {
+      "pattern": "aniket.aegishealthai.co.in/api/*",
+      "zone_name": "aegishealthai.co.in"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://aniket.aegishealthai.co.in,https://aniket-living-cv.web.app,https://aniket-living-cv.firebaseapp.com,http://localhost:3000,http://localhost:5173,http://127.0.0.1:4173"
+  }
+  // Secret bindings (NEVER place in vars or version control):
+  //   npx wrangler secret put GEMINI_API_KEY
+}

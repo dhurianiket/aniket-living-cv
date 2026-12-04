@@ -208,8 +208,8 @@ export function Hero() {
             className="font-sans text-sm sm:text-base md:text-lg text-gray-400 max-w-2xl mb-8 sm:mb-10 leading-relaxed font-normal"
             style={{ transform: disable3D ? "none" : "translateZ(20px)" }}
           >
-            I'm <span className="text-white font-medium">Aniket Dhuri</span> — a <span className="text-brand-cyan font-semibold">Product Manager</span>, <span className="text-brand-violet font-semibold">AI Generalist</span>, and <span className="text-[#D4AF37] font-semibold">Chief OTT Architect</span> based in India. 
-            I architect intelligent platforms like Aegis Health AI, engineer high-throughput streaming systems like Deoyani Movies OTT, and craft hardened digital products.
+              I'm <span className="text-white font-medium">Aniket Dhuri</span> — a <span className="text-brand-cyan font-semibold">Product Manager</span>, <span className="text-brand-violet font-semibold">AI Generalist</span>, and <span className="text-[#D4AF37] font-semibold">Chief OTT Architect</span> based in India.
+              I founded <span className="text-white font-medium">Aegis Health AI</span> (NVIDIA Inception &amp; Google for Startups backed), engineered <span className="text-white font-medium">Deoyani Movies OTT</span>, and architected <span className="text-white font-medium">Anamika Tours</span>.
           </p>
 
           <div 
@@ -219,7 +219,7 @@ export function Hero() {
             <button 
               onClick={() => {
                 if (mode === "founder") {
-                  setCaseStudyTopic("deoyani");
+                  setCaseStudyTopic("aegis");
                   setCaseStudyOpen(true);
                 } else {
                   scrollTo("projects");
@@ -303,7 +303,18 @@ export function Hero() {
               className="flex items-center gap-1.5 px-3 py-1 bg-brand-violet/5 hover:bg-brand-violet/15 border border-brand-violet/20 rounded-full font-mono text-brand-violet transition-all cursor-pointer"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-brand-violet" />
-              Aegis Agent Playbook
+              Aegis Health AI v2.1
+            </button>
+
+            <button
+              onClick={() => {
+                setCaseStudyTopic("anamika");
+                setCaseStudyOpen(true);
+              }}
+              className="flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-full font-mono text-emerald-400 transition-all cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Anamika Tours AI
             </button>
           </div>
         </motion.div>
@@ -378,12 +389,16 @@ export function Hero() {
                   <span className="text-[9px] text-brand-cyan font-mono font-semibold">VERIFIED</span>
                 </div>
                 <div className="flex justify-between text-[9.5px]">
+                  <span className="text-gray-400">Aegis Health AI:</span>
+                  <span className="text-brand-cyan font-semibold">Founder · NVIDIA Inception</span>
+                </div>
+                <div className="flex justify-between text-[9.5px]">
                   <span className="text-gray-400">Deoyani OTT:</span>
                   <span className="text-[#D4AF37] font-semibold">Chief Architect (Live D2C)</span>
                 </div>
                 <div className="flex justify-between text-[9.5px]">
-                  <span className="text-gray-400">Aegis Health AI:</span>
-                  <span className="text-brand-cyan font-semibold">Founder (Gemini 3.6 Flash)</span>
+                  <span className="text-gray-400">Anamika Tours:</span>
+                  <span className="text-emerald-400 font-semibold">Product &amp; Edge AI Architect</span>
                 </div>
                 <div className="flex justify-between text-[9.5px]">
                   <span className="text-gray-400">Creative Direction:</span>
