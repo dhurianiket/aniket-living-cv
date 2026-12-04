@@ -38,6 +38,7 @@ function AppContent() {
         <BackgroundParticles />
         <ScanModal />
         <CaseStudyModal />
+        <ObsidianMiniBrain />
       </Suspense>
 
       <main className="relative z-10 flex flex-col">
@@ -46,15 +47,12 @@ function AppContent() {
         <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
           <SkillConstellation />
           <About />
-          <div className="section-defer-paint">
-            <FounderMilestones />
-            <ExperienceTimeline />
-            <Certifications />
-            <FeaturedProjects />
-            <SelectedWriting />
-            <ObsidianMiniBrain />
-            <HireMe />
-          </div>
+          <FounderMilestones />
+          <ExperienceTimeline />
+          <Certifications />
+          <FeaturedProjects />
+          <SelectedWriting />
+          <HireMe />
           <ProofContact />
         </Suspense>
       </main>

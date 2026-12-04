@@ -62,20 +62,20 @@ export function ScanModal() {
   return (
     <AnimatePresence>
       {isScanModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-label="Profile Analysis">
+        <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center sm:p-4 overscroll-contain" role="dialog" aria-modal="true" aria-label="Profile Analysis">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setScanModalOpen(false)}
-            className="absolute inset-0 bg-brand-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#03040b]/88 backdrop-blur-md"
           />
           
           <motion.div
             initial={reduceMotion ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-2xl max-h-[85vh] sm:max-h-[90vh] glass-panel border-white/10 rounded-t-3xl sm:rounded-2xl overflow-y-auto shadow-2xl bg-brand-black/95 flex flex-col"
+            className="relative z-10 w-full max-w-2xl max-h-[85dvh] sm:max-h-[90dvh] border border-white/15 rounded-t-3xl sm:rounded-2xl overflow-y-auto overscroll-contain shadow-[0_25px_80px_rgba(0,0,0,0.85)] bg-[#080b18] flex flex-col"
           >
             <div className="px-5 sm:px-6 py-4 border-b border-white/5 flex justify-between items-center bg-white/5 sticky top-0 z-10 backdrop-blur-md">
               <div className="flex items-center gap-3 text-brand-cyan">

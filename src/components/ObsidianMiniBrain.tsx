@@ -177,13 +177,13 @@ function renderInlineMarkdown(text: string): React.ReactNode {
     if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
         <strong key={match.index} className="text-white font-semibold">
-          {token.slice(2, -2)}
+          {renderInlineMarkdown(token.slice(2, -2))}
         </strong>
       );
     } else if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
       parts.push(
         <em key={match.index} className="text-gray-200 italic">
-          {token.slice(1, -1)}
+          {renderInlineMarkdown(token.slice(1, -1))}
         </em>
       );
     } else if (token.startsWith("`") && token.endsWith("`")) {
@@ -248,32 +248,40 @@ export function ObsidianMiniBrain() {
   ]);
   const [inputVal, setInputVal] = useState("");
   const [isThinking, setIsThinking] = useState(false);
-  const endOfMessagesRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isMiniBrainOpen) {
       recordEvent("open_minibrain");
       checkEdgeAiStatus().then(setEdgeStatus).catch(() => {});
+      const prevBodyOverflow = document.body.style.overflow;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.key === "Escape") setMiniBrainOpen(false);
       };
       window.addEventListener("keydown", handleKeyDown);
       return () => {
-        document.body.style.overflow = "unset";
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
         window.removeEventListener("keydown", handleKeyDown);
       };
     }
   }, [isMiniBrainOpen, setMiniBrainOpen, recordEvent]);
 
   useEffect(() => {
-    if (isMiniBrainOpen) {
-      const timer = setTimeout(() => {
-        endOfMessagesRef.current?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-      return () => clearTimeout(timer);
+    if (isMiniBrainOpen && chatScrollRef.current) {
+      const container = chatScrollRef.current;
+      const timer = window.setTimeout(() => {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      }, 60);
+      return () => window.clearTimeout(timer);
     }
-  }, [messages, isThinking, isMiniBrainOpen]);
+  }, [messages, isThinking, isMiniBrainOpen, reduceMotion]);
 
   const handleResetTerminal = () => {
     setMessages([
@@ -799,8 +807,9 @@ export function ObsidianMiniBrain() {
 
     if (lowerText === "contact") {
       appendSystemMessage(
-        <div className="space-y-1.5 text-xs text-gray-300 font-sans">
+        <div className="space-y-1.5 text-xs text-gray-200 font-sans">
           <div className="font-mono text-brand-cyan text-[11px] uppercase">Direct Public Channels</div>
+          <p>WhatsApp: <a href="https://wa.me/919969330257?text=Hi%20Aniket%2C%20I%20visited%20your%20Living%20CV%20and%20would%20love%20to%20connect." target="_blank" rel="noopener noreferrer" className="font-mono text-emerald-400 hover:underline">+91 99693 30257 ↗</a></p>
           <p>Personal: <a href="mailto:dhurianiket@gmail.com" className="font-mono text-brand-cyan hover:underline">dhurianiket@gmail.com</a></p>
           <p>Work: <a href="mailto:aniket@aegishealthai.co.in" className="font-mono text-brand-cyan hover:underline">aniket@aegishealthai.co.in</a></p>
           <p>LinkedIn: <a href="https://www.linkedin.com/in/aniket-dhuri-273094225" target="_blank" rel="noopener noreferrer" className="font-mono text-brand-cyan hover:underline">linkedin.com/in/aniket-dhuri ↗</a></p>
@@ -848,24 +857,29 @@ export function ObsidianMiniBrain() {
   return (
     <AnimatePresence>
       {isMiniBrainOpen && (
-        <div className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-label="Obsidian Mini Brain Terminal">
+        <div
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center sm:p-6 overscroll-contain"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Obsidian Mini Brain Terminal"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMiniBrainOpen(false)}
-            className="absolute inset-0 bg-brand-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#03040b]/88 backdrop-blur-md"
           />
 
           <motion.div
-            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
+            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full sm:max-w-4xl h-[90vh] sm:h-[80vh] sm:max-h-[80vh] flex flex-col glass-panel border-white/10 rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] bg-brand-black"
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
+            className="relative z-10 w-full sm:max-w-4xl h-[90dvh] sm:h-[82dvh] sm:max-h-[760px] flex flex-col border border-brand-cyan/25 rounded-t-3xl sm:rounded-2xl overflow-hidden shadow-[0_25px_80px_rgba(0,0,0,0.85),0_0_40px_rgba(0,240,255,0.12)] bg-[#080b18]"
           >
             {/* Header */}
-            <div className="px-4 sm:px-6 py-4 flex items-center justify-between border-b border-white/5 bg-white/[0.02] shrink-0 sticky top-0 z-10">
+            <div className="px-4 sm:px-6 py-4 flex items-center justify-between border-b border-white/10 bg-[#0c1022] shrink-0">
               <div className="flex items-center gap-3">
                 <Terminal className="w-5 h-5 sm:w-6 sm:h-6 text-brand-cyan" />
                 <h2 className="font-display text-lg sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
@@ -876,7 +890,7 @@ export function ObsidianMiniBrain() {
               <div className="flex items-center gap-2 sm:gap-3">
                 <div
                   title="Zero client-side API keys — all live inference proxied server-side via Cloudflare Edge"
-                  className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[10px] tracking-wider uppercase"
+                  className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-emerald-300 font-mono text-[10px] tracking-wider uppercase"
                 >
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
                   <span>
@@ -884,26 +898,31 @@ export function ObsidianMiniBrain() {
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={handleResetTerminal}
                   title="Reset Terminal Session"
                   aria-label="Reset Terminal"
-                  className="px-2.5 py-1.5 text-xs font-mono text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-2.5 py-1.5 text-xs font-mono text-gray-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg border border-white/15 transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Reset</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => setMiniBrainOpen(false)}
                   aria-label="Close Mini Brain"
-                  className="p-2 sm:p-2.5 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-full transition-colors flex-shrink-0 cursor-pointer"
+                  className="p-2 sm:p-2.5 bg-white/10 hover:bg-white/15 text-gray-200 hover:text-white rounded-full transition-colors flex-shrink-0 cursor-pointer"
                 >
                   <X className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
               </div>
             </div>
 
-            {/* Chat Window */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 hide-scrollbar flex flex-col bg-black/40">
+            {/* Chat Window (isolated internal scroll container — never scrolls outer page) */}
+            <div
+              ref={chatScrollRef}
+              className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5 flex flex-col bg-[#060914]"
+            >
               <AnimatePresence initial={false}>
                 {messages.map((msg) => (
                   <motion.div
@@ -913,25 +932,25 @@ export function ObsidianMiniBrain() {
                     className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
                   >
                     <div
-                      className={`max-w-[85%] sm:max-w-[80%] rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 ${
+                      className={`max-w-[88%] sm:max-w-[82%] rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3.5 ${
                         msg.sender === "user"
-                          ? "bg-brand-cyan/10 border border-brand-cyan/20 text-white"
-                          : "bg-white/5 border border-white/10 text-gray-200"
+                          ? "bg-brand-cyan/15 border border-brand-cyan/35 text-white"
+                          : "bg-[#11162a] border border-white/12 text-gray-100"
                       }`}
                     >
                       {msg.sender === "system" && (
-                        <div className="flex items-center gap-2 mb-2 opacity-70">
+                        <div className="flex items-center gap-2 mb-2">
                           {msg.isAi ? (
                             <>
-                              <Cpu className="w-3 h-3 text-brand-cyan" />
-                              <span className="font-mono text-[10px] tracking-widest uppercase text-brand-cyan">
+                              <Cpu className="w-3.5 h-3.5 text-brand-cyan" />
+                              <span className="font-mono text-[10px] tracking-widest uppercase text-brand-cyan font-semibold">
                                 {msg.engineLabel || "Edge Gemini Neural Engine"}
                               </span>
                             </>
                           ) : (
                             <>
-                              <Terminal className="w-3 h-3 text-emerald-400" />
-                              <span className="font-mono text-[10px] tracking-widest uppercase text-gray-400">
+                              <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                              <span className="font-mono text-[10px] tracking-widest uppercase text-emerald-300/90 font-semibold">
                                 {msg.engineLabel || "Obsidian Terminal"}
                               </span>
                             </>
@@ -951,14 +970,14 @@ export function ObsidianMiniBrain() {
                     exit={{ opacity: 0 }}
                     className="flex justify-start"
                   >
-                    <div className="max-w-[85%] sm:max-w-[80%] rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 bg-white/5 border border-brand-cyan/30 text-gray-200">
+                    <div className="max-w-[88%] sm:max-w-[82%] rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3.5 bg-[#11162a] border border-brand-cyan/35 text-gray-100">
                       <div className="flex items-center gap-2 mb-1.5 text-brand-cyan">
                         <Cpu className="w-3.5 h-3.5 animate-spin text-brand-cyan" />
                         <span className="font-mono text-[10px] tracking-widest uppercase font-semibold">
                           EDGE NEURAL GATEWAY
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-gray-300">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-gray-200">
                         <span className="inline-block w-2 h-2 rounded-full bg-brand-cyan animate-ping" />
                         <span className="animate-pulse">Synthesizing grounded portfolio response...</span>
                       </div>
@@ -966,17 +985,17 @@ export function ObsidianMiniBrain() {
                   </motion.div>
                 )}
               </AnimatePresence>
-              <div ref={endOfMessagesRef} />
             </div>
 
             {/* Quick Prompts */}
-            <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-b sm:border-b-0 border-white/5 bg-brand-black flex overflow-x-auto gap-2 hide-scrollbar shrink-0">
+            <div className="px-4 sm:px-6 py-3 border-t border-white/10 bg-[#0a0e1d] flex overflow-x-auto gap-2 hide-scrollbar shrink-0">
               {assistantPrompts.map((prompt) => (
                 <button
                   key={prompt.id}
+                  type="button"
                   disabled={isThinking}
                   onClick={() => handleSend(prompt.text)}
-                  className="text-xs font-mono px-4 py-2 sm:px-3 sm:py-1.5 rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-brand-cyan/50 hover:bg-brand-cyan/5 transition-all whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="text-xs font-mono px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] text-gray-200 hover:text-white hover:border-brand-cyan/50 hover:bg-brand-cyan/10 transition-colors whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {prompt.text}
                 </button>
@@ -984,7 +1003,7 @@ export function ObsidianMiniBrain() {
             </div>
 
             {/* Input Area */}
-            <div className="p-4 sm:p-6 bg-brand-black shrink-0 sticky bottom-0">
+            <div className="p-4 sm:p-5 border-t border-white/10 bg-[#0c1022] shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -1001,15 +1020,15 @@ export function ObsidianMiniBrain() {
                   placeholder={isThinking ? "Querying secure edge gateway..." : "Ask in English, Marathi, or Hindi (or type 'help')..."}
                   disabled={isThinking}
                   aria-label="Query input"
-                  className="w-full bg-white/5 border border-white/10 rounded-lg py-3 sm:py-4 pl-4 sm:pl-12 pr-12 focus:outline-none focus:border-brand-cyan/50 focus:ring-1 focus:ring-brand-cyan/50 text-white font-mono text-sm transition-all disabled:opacity-50"
+                  className="w-full bg-[#060914] border border-white/15 rounded-xl py-3 sm:py-3.5 pl-4 sm:pl-12 pr-12 focus:outline-none focus:border-brand-cyan/60 focus:ring-1 focus:ring-brand-cyan/50 text-white placeholder-gray-400 font-mono text-sm transition-colors disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={!inputVal.trim() || isThinking}
                   aria-label="Send message"
-                  className="absolute right-2 p-3 text-gray-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="absolute right-2 p-2.5 text-brand-cyan hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  <Send className="w-6 h-6" />
+                  <Send className="w-5 h-5" />
                 </button>
               </form>
             </div>

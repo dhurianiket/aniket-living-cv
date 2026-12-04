@@ -373,7 +373,7 @@ export function CaseStudyModal() {
     <AnimatePresence>
       {isCaseStudyOpen && (
         <div
-          className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center sm:p-8"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center sm:p-8 overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label="System Architecture Case Study Manual"
@@ -383,14 +383,14 @@ export function CaseStudyModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCaseStudyOpen(false)}
-            className="absolute inset-0 bg-brand-black/90 backdrop-blur-md"
+            className="fixed inset-0 bg-[#03040b]/88 backdrop-blur-md"
           />
 
           <motion.div
             initial={reduceMotion ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
-            className="relative w-full max-w-5xl h-[90vh] sm:max-h-[90vh] overflow-hidden glass-panel border-white/10 rounded-t-3xl sm:rounded-2xl shadow-2xl bg-brand-black flex flex-col"
+            className="relative z-10 w-full max-w-5xl h-[90dvh] sm:max-h-[90dvh] overflow-hidden border border-white/15 rounded-t-3xl sm:rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.85)] bg-[#080b18] flex flex-col"
           >
             {/* Header Sticky */}
             <div className="sticky top-0 z-20 px-5 sm:px-10 py-5 sm:py-6 border-b border-white/10 bg-brand-black/95 backdrop-blur-md flex flex-col sm:flex-row justify-between sm:items-center shrink-0 gap-4">
