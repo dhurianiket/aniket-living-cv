@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
+import { ExternalLink } from "lucide-react";
 import { experienceData } from "../data";
 import { useAppState } from "../AppStateContext";
 import { SiGooglecloud, SiNvidia, SiCloudflare } from 'react-icons/si';
@@ -94,7 +95,19 @@ export function ExperienceTimeline() {
                     </span>
                   </div>
                   <div className="text-sm font-mono text-gray-400 mb-4 flex flex-wrap items-center gap-2">
-                    <span className="text-white">{exp.company}</span>
+                    {exp.link ? (
+                      <a
+                        href={exp.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white hover:text-brand-cyan transition-colors inline-flex items-center gap-1"
+                      >
+                        <span>{exp.company}</span>
+                        <ExternalLink className="w-3 h-3 opacity-70" />
+                      </a>
+                    ) : (
+                      <span className="text-white">{exp.company}</span>
+                    )}
                     {exp.location && (
                       <>
                         <span>•</span>

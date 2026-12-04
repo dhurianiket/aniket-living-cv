@@ -20,6 +20,7 @@ export default defineConfig(() => {
             'vendor-react': ['react', 'react-dom'],
             'vendor-firebase': ['firebase/app', 'firebase/firestore', 'firebase/auth'],
             'vendor-ui': ['lucide-react', 'motion', 'motion/react'],
+            'vendor-3d': ['three'],
           },
         },
       },

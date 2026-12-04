@@ -1,6 +1,6 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+import { getAuth, type Auth } from 'firebase/auth';
 
 // Define the baseline configuration reading from Vite environment variables
 const firebaseConfig = {
@@ -13,12 +13,29 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-// Only initialize if config is present to prevent crashing when keys are missing
-export const app = firebaseConfig.projectId ? initializeApp(firebaseConfig) : null;
-export const db = app ? getFirestore(app) : null;
-export const auth = app ? getAuth(app) : null;
+export const isFirebaseConfigured = !!(
+  firebaseConfig.projectId &&
+  firebaseConfig.apiKey &&
+  !String(firebaseConfig.apiKey).startsWith('YOUR_')
+);
 
-export const isFirebaseConfigured = !!(firebaseConfig.projectId && firebaseConfig.apiKey);
+let initializedApp: FirebaseApp | null = null;
+let initializedDb: Firestore | null = null;
+let initializedAuth: Auth | null = null;
+
+if (isFirebaseConfigured) {
+  try {
+    initializedApp = initializeApp(firebaseConfig);
+    initializedDb = getFirestore(initializedApp);
+    initializedAuth = getAuth(initializedApp);
+  } catch (err) {
+    console.warn('Firebase initialization skipped:', err instanceof Error ? err.message : 'unavailable');
+  }
+}
+
+export const app = initializedApp;
+export const db = initializedDb;
+export const auth = initializedAuth;
 export const getFirebaseConfigStatus = () => {
   const missing = [];
   if (!firebaseConfig.projectId) missing.push("VITE_FIREBASE_PROJECT_ID");

@@ -1,10 +1,22 @@
+import React, { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Cpu } from "lucide-react";
+import { ArrowUpRight, Cpu, Play } from "lucide-react";
 import { projectsData } from "../data";
 import { useAppState, type ViewMode } from "../AppStateContext";
 import { cn } from "../utils";
+import { SpotlightCard } from "./SpotlightCard";
+import { ProjectMiniSandbox } from "./ProjectMiniSandbox";
 
-const FAST_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const FAST_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
+const PROJECT_FILTERS = [
+  { id: "All", label: "All Systems" },
+  { id: "Full-Stack AI", label: "AI & Cloud" },
+  { id: "Full-Stack Media", label: "OTT Media" },
+  { id: "Systems & Growth", label: "Systems, 3D & Growth" },
+] as const;
+
+type ProjectFilterId = (typeof PROJECT_FILTERS)[number]["id"];
 
 function getCategoryPriority(category: string, mode: ViewMode): number {
   if (mode === "recruiter") {
@@ -32,143 +44,226 @@ function getCategoryPriority(category: string, mode: ViewMode): number {
 
 export function FeaturedProjects() {
   const { mode, reduceMotion, setCaseStudyOpen, setCaseStudyTopic } = useAppState();
+  const [filter, setFilter] = useState<ProjectFilterId>("All");
+  const [openSandboxIds, setOpenSandboxIds] = useState<Record<string, boolean>>({ p1: true });
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const sortedProjects =
-    mode === "default"
-      ? projectsData
-      : projectsData.toSorted(
-          (a, b) => getCategoryPriority(a.category, mode) - getCategoryPriority(b.category, mode)
-        );
+  const toggleSandbox = (id: string) => {
+    setOpenSandboxIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const sortedProjects = useMemo(() => {
+    const ordered =
+      mode === "default"
+        ? projectsData
+        : projectsData.toSorted(
+            (a, b) => getCategoryPriority(a.category, mode) - getCategoryPriority(b.category, mode)
+          );
+
+    if (filter === "All") return ordered;
+    if (filter === "Systems & Growth") {
+      return ordered.filter(
+        (p) => p.category === "Systems" || p.category === "Creative" || p.category === "Growth"
+      );
+    }
+    return ordered.filter((p) => p.category === filter);
+  }, [filter, mode]);
+
+  const handleFilterKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    let next = idx;
+    if (e.key === "ArrowRight") next = (idx + 1) % PROJECT_FILTERS.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + PROJECT_FILTERS.length) % PROJECT_FILTERS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = PROJECT_FILTERS.length - 1;
+    else return;
+
+    e.preventDefault();
+    setFilter(PROJECT_FILTERS[next].id);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <section
       id="projects"
-      className="relative py-32 px-6 sm:px-12 xl:px-24 z-10 border-t border-white/5 overflow-hidden"
+      className="relative py-28 sm:py-32 px-6 sm:px-12 xl:px-24 z-10 border-t border-white/5 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.4, ease: FAST_EASE }}
-          className="mb-16 will-change-[transform,opacity] transform-gpu"
-        >
-          <h2 className="font-display text-4xl font-bold mb-4 tracking-tight">
-            Featured <span className="text-gradient-cyan">Systems</span>
-          </h2>
-          <p className="text-gray-400 font-mono text-sm max-w-xl">
-            Production platforms, clinical multi-agent AI, zero-trust OTT streaming, and edge travel systems shipped from 0 to 1.
-          </p>
-        </motion.div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <motion.div
+            initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.35, ease: FAST_EASE }}
+          >
+            <div className="font-mono text-xs tracking-widest text-brand-cyan uppercase mb-2">
+              Shipped Production Portfolio
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold mb-3 tracking-tight">
+              Featured <span className="text-gradient-cyan">Systems</span>
+            </h2>
+            <p className="text-gray-400 font-sans text-sm sm:text-base max-w-xl">
+              Production platforms with interactive micro-sandboxes right inside each card — test SBAR clinical triage, OTT DRM token minting, INR/GST estimation, and offline SQLite sync live.
+            </p>
+          </motion.div>
+
+          {/* Accessible Category Tabs */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1 border-b border-white/10"
+          >
+            {PROJECT_FILTERS.map((f, idx) => {
+              const selected = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setFilter(f.id)}
+                  onKeyDown={(e) => handleFilterKeyDown(e, idx)}
+                  className={cn(
+                    "shrink-0 px-3 py-2 font-mono text-xs uppercase tracking-wider border-b-2 transition-colors cursor-pointer",
+                    selected
+                      ? "text-brand-cyan border-brand-cyan font-semibold"
+                      : "text-gray-400 hover:text-white border-transparent"
+                  )}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <AnimatePresence initial={false}>
-            {sortedProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout={reduceMotion ? false : "position"}
-                initial={
-                  reduceMotion
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 20 }
-                }
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
-                transition={{
-                  duration: 0.4,
-                  delay: reduceMotion ? 0 : (index % 2) * 0.06,
-                  ease: FAST_EASE,
-                }}
-                className={cn(
-                  "glass-panel p-8 rounded-2xl group hover:border-brand-cyan/30 transition-[border-color,box-shadow] duration-200 relative overflow-hidden will-change-[transform,opacity] transform-gpu",
-                  index === 0 && mode !== "default" ? "border-brand-cyan/50 shadow-[0_0_30px_rgba(0,240,255,0.1)]" : ""
-                )}
-              >
-                {/* Subtle background glow effect on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-cyan/0 via-transparent to-brand-violet/0 group-hover:from-brand-cyan/5 group-hover:to-brand-violet/5 transition-colors duration-300" />
+            {sortedProjects.map((project, index) => {
+              const accent = project.accent || "cyan";
+              const isSandboxOpen = Boolean(openSandboxIds[project.id]);
+              return (
+                <motion.div
+                  key={project.id}
+                  layout={reduceMotion ? false : "position"}
+                  initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: reduceMotion ? 0 : (index % 2) * 0.05,
+                    ease: FAST_EASE,
+                  }}
+                >
+                  <SpotlightCard
+                    accent={accent}
+                    highlighted={index === 0 && mode !== "default"}
+                    className="p-6 sm:p-8 h-full group"
+                  >
+                    <div className="flex flex-col h-full">
+                      <div className="flex justify-between items-start mb-5 gap-4">
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[11px] tracking-widest text-brand-cyan uppercase bg-brand-cyan/10 px-2 py-0.5 rounded border border-brand-cyan/20">
+                              {project.category}
+                            </span>
+                            {project.metricBadge && (
+                              <span className="font-mono text-[11px] text-gray-300 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                                {project.metricBadge}
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-brand-cyan transition-colors duration-200">
+                            {project.title}
+                          </h3>
+                        </div>
 
-                <div className="relative z-10 flex flex-col h-full">
-                  <div className="flex justify-between items-start mb-6 gap-4">
-                    <div>
-                      <span className="font-mono text-xs tracking-widest text-brand-cyan uppercase bg-brand-cyan/5 px-2 py-1 rounded inline-block mb-3">
-                        {project.category}
-                      </span>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-brand-cyan transition-colors duration-200">
-                        {project.title}
-                      </h3>
-                    </div>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${project.title} live website`}
-                        className="p-3 rounded-full bg-white/5 hover:bg-brand-cyan hover:text-black transition-colors duration-200 shrink-0"
-                      >
-                        <ArrowUpRight className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${project.title} live website`}
+                            className="p-3 rounded-full bg-white/5 hover:bg-brand-cyan hover:text-black transition-colors duration-200 shrink-0 border border-white/10"
+                          >
+                            <ArrowUpRight className="w-5 h-5" />
+                          </a>
+                        )}
+                      </div>
 
-                  <div className="space-y-4 mb-8 flex-grow">
-                    <div>
-                      <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-1">Problem</h4>
-                      <p className="text-gray-300 text-sm leading-relaxed">{project.problem}</p>
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-1">Solution</h4>
-                      <p className="text-gray-300 text-sm leading-relaxed">{project.solution}</p>
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-mono text-gray-500 uppercase tracking-wider mb-1">Impact</h4>
-                      <p className="text-white text-sm font-medium">{project.result}</p>
-                    </div>
-                    {project.id === "p1" && (
-                      <button
-                        onClick={() => {
-                          setCaseStudyTopic("aegis");
-                          setCaseStudyOpen(true);
-                        }}
-                        className="mt-4 px-4 py-2 bg-brand-violet/10 hover:bg-brand-violet/20 border border-brand-violet/35 hover:border-brand-cyan/50 text-brand-cyan rounded-lg text-xs font-mono self-start flex items-center gap-1.5 transition-colors duration-200 shadow-[0_0_15px_rgba(138,43,226,0.1)] cursor-pointer"
-                      >
-                        <Cpu className="w-3.5 h-3.5 text-brand-cyan" /> Aegis v2.1 Blueprint &amp; Agent Playbook
-                      </button>
-                    )}
-                    {project.id === "p0" && (
-                      <button
-                        onClick={() => {
-                          setCaseStudyTopic("deoyani");
-                          setCaseStudyOpen(true);
-                        }}
-                        className="mt-4 px-4 py-2 bg-brand-cyan/10 hover:bg-brand-cyan/20 border border-brand-cyan/35 hover:border-brand-cyan/60 text-brand-cyan rounded-lg text-xs font-mono self-start flex items-center gap-1.5 transition-colors duration-200 shadow-[0_0_15px_rgba(0,240,255,0.15)] cursor-pointer"
-                      >
-                        <Cpu className="w-3.5 h-3.5 text-brand-cyan" /> OTT Architecture &amp; DRM Blueprint
-                      </button>
-                    )}
-                    {project.id === "p6" && (
-                      <button
-                        onClick={() => {
-                          setCaseStudyTopic("anamika");
-                          setCaseStudyOpen(true);
-                        }}
-                        className="mt-4 px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/35 hover:border-emerald-400/60 text-emerald-400 rounded-lg text-xs font-mono self-start flex items-center gap-1.5 transition-colors duration-200 shadow-[0_0_15px_rgba(16,185,129,0.12)] cursor-pointer"
-                      >
-                        <Cpu className="w-3.5 h-3.5 text-emerald-400" /> Edge AI Travel Architecture
-                      </button>
-                    )}
-                  </div>
+                      <div className="space-y-3.5 mb-5 flex-grow">
+                        <div>
+                          <h4 className="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-1">
+                            Problem
+                          </h4>
+                          <p className="text-gray-300 text-sm leading-relaxed">{project.problem}</p>
+                        </div>
+                        <div>
+                          <h4 className="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-1">
+                            Solution
+                          </h4>
+                          <p className="text-gray-300 text-sm leading-relaxed">{project.solution}</p>
+                        </div>
+                        <div>
+                          <h4 className="text-[11px] font-mono text-gray-400 uppercase tracking-wider mb-1">
+                            Impact
+                          </h4>
+                          <p className="text-white text-sm font-medium leading-relaxed">{project.result}</p>
+                        </div>
 
-                  <div className="pt-6 border-t border-white/10 flex flex-wrap gap-2 mt-auto">
-                    {project.tools.map((tool) => (
-                      <span key={tool} className="text-xs font-mono px-2 py-1 bg-black/50 text-gray-400 rounded">
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                        {/* Interactive Sandbox & Blueprint Actions */}
+                        <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleSandbox(project.id)}
+                            aria-expanded={isSandboxOpen}
+                            className="px-3.5 py-2 rounded-lg text-xs font-mono flex items-center gap-1.5 border border-white/15 bg-white/5 hover:bg-white/10 text-white transition-colors cursor-pointer"
+                          >
+                            <Play className="w-3.5 h-3.5 text-brand-cyan" />
+                            <span>{isSandboxOpen ? "Hide Interactive Demo" : "Try Interactive Demo"}</span>
+                          </button>
+
+                          {project.relatedTopic && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCaseStudyTopic(project.relatedTopic!);
+                                setCaseStudyOpen(true);
+                              }}
+                              className={cn(
+                                "px-3.5 py-2 rounded-lg text-xs font-mono flex items-center gap-1.5 border transition-colors cursor-pointer",
+                                project.relatedTopic === "anamika"
+                                  ? "bg-emerald-500/10 hover:bg-emerald-500/20 border-emerald-500/35 text-emerald-300"
+                                  : project.relatedTopic === "deoyani"
+                                  ? "bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border-[#D4AF37]/35 text-[#D4AF37]"
+                                  : "bg-brand-violet/10 hover:bg-brand-violet/20 border-brand-violet/35 text-brand-cyan"
+                              )}
+                            >
+                              <Cpu className="w-3.5 h-3.5" />
+                              <span>Architecture Blueprint</span>
+                            </button>
+                          )}
+                        </div>
+
+                        {isSandboxOpen && <ProjectMiniSandbox projectId={project.id} />}
+                      </div>
+
+                      <div className="pt-5 border-t border-white/10 flex flex-wrap gap-2 mt-auto">
+                        {project.tools.map((tool) => (
+                          <span key={tool} className="text-xs font-mono px-2 py-1 bg-black/50 text-gray-300 rounded border border-white/5">
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </div>
       </div>

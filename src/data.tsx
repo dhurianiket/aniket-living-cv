@@ -5,9 +5,12 @@ export const skillsData: Skill[] = [
     id: "s1",
     name: "Frontend UI/UX & Spatial Web",
     category: "AI / Development",
-    description: "Building high-craft responsive web architectures with React 19, interactive geospatial maps, smooth motion, and strict accessibility.",
-    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "MapLibre GL", "Motion / GSAP"],
+    description: "Building high-craft responsive web architectures with React 19, interactive geospatial maps, WebGL 3D scenes, smooth motion, and strict accessibility.",
+    tools: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "MapLibre GL", "Three.js / Motion"],
     level: 94,
+    tierLabel: "Systems Architect",
+    relatedTopic: "anamika",
+    relatedProjectId: "p6",
   },
   {
     id: "s2",
@@ -16,6 +19,9 @@ export const skillsData: Skill[] = [
     description: "Architecting serverless APIs, zero-leak AI gateways, real-time NoSQL ledgers, and hardened cloud deployments.",
     tools: ["Cloudflare Workers", "Firebase & Firestore", "Cloud Functions", "Google Cloud", "PHP & MySQL"],
     level: 88,
+    tierLabel: "Production Cloud",
+    relatedTopic: "aegis",
+    relatedProjectId: "p1",
   },
   {
     id: "s3",
@@ -24,6 +30,9 @@ export const skillsData: Skill[] = [
     description: "Orchestrating multi-agent workflows, grounded medical & enterprise retrieval, multimodal models, and zero-leak edge AI gateways.",
     tools: ["Google Gemini", "Vertex AI & Discovery Engine", "Claude (AWS Bedrock)", "NVIDIA NIM", "Multi-Agent Orchestration", "Vibe Coding"],
     level: 96,
+    tierLabel: "Principal Orchestrator",
+    relatedTopic: "aegis",
+    relatedProjectId: "p1",
   },
   {
     id: "s9",
@@ -32,6 +41,9 @@ export const skillsData: Skill[] = [
     description: "Enterprise video streaming CDN, Widevine/FairPlay DRM, ephemeral HMAC signed tokens, and TVOD payment pipelines.",
     tools: ["Bunny Stream CDN", "HLS / DASH", "MediaCage DRM", "Widevine & FairPlay", "Razorpay TVOD", "Capacitor Mobile"],
     level: 95,
+    tierLabel: "Chief OTT Engineer",
+    relatedTopic: "deoyani",
+    relatedProjectId: "p0",
   },
   {
     id: "s4",
@@ -39,7 +51,10 @@ export const skillsData: Skill[] = [
     category: "Automation / Systems",
     description: "Zero-client-secret architecture, OWASP hardening, RS256 JWT edge verification, HMAC-SHA256 auth, and India DPDP-aligned isolation.",
     tools: ["OWASP / Web VAPT", "Zero-Leak Edge Proxies", "HMAC-SHA256 Auth", "RS256 JWT & CSP", "GitGuardian / CI Gates"],
-    level: 88,
+    level: 90,
+    tierLabel: "Zero-Trust Hardening",
+    relatedTopic: "aegis",
+    relatedProjectId: "p1",
   },
   {
     id: "s5",
@@ -48,6 +63,9 @@ export const skillsData: Skill[] = [
     description: "High-end cinematic video editing, 4K color grading, motion graphics, audio restoration, and theatrical mastering.",
     tools: ["Adobe Premiere Pro", "Adobe After Effects", "DaVinci Resolve 4K", "CBFC Mastering"],
     level: 95,
+    tierLabel: "Senior Director",
+    relatedTopic: "deoyani",
+    relatedProjectId: "p2",
   },
   {
     id: "s6",
@@ -56,6 +74,8 @@ export const skillsData: Skill[] = [
     description: "Crafting compelling visual narratives, editorial brand systems, motion reels, and vector graphics.",
     tools: ["Adobe Photoshop", "Adobe Illustrator", "Motion Design"],
     level: 90,
+    tierLabel: "Visual Craft",
+    relatedProjectId: "p2",
   },
   {
     id: "s7",
@@ -63,7 +83,10 @@ export const skillsData: Skill[] = [
     category: "Multimedia / Design",
     description: "Creating 3D environments, custom Blender diorama assets for interactive web platforms, and visual effects.",
     tools: ["Blender 3D", "Cinema 4D", "3D Web Pipelines"],
-    level: 84,
+    level: 85,
+    tierLabel: "Spatial 3D Artist",
+    relatedTopic: "anamika",
+    relatedProjectId: "p6",
   },
   {
     id: "s8",
@@ -72,6 +95,8 @@ export const skillsData: Skill[] = [
     description: "Content distribution, search engine architecture, omni-channel launches, and multi-channel audience scaling.",
     tools: ["YouTube Studio", "Technical SEO", "Digital Marketing", "Analytics"],
     level: 88,
+    tierLabel: "Full-Funnel Scale",
+    relatedProjectId: "p3",
   },
 ];
 
@@ -88,7 +113,8 @@ export const experienceData: Experience[] = [
       "Engineered Spotlight Clinical Protocol Search (Cmd+K) via Google Cloud GenAI App Builder / Discovery Engine, autonomous multi-agent reasoning on Vertex AI (Gemini, Claude via AWS Bedrock, NVIDIA NIM), and an NLM RxNorm drug-interaction matrix.",
       "Hardened security with a zero-leak Cloudflare Edge AI Gateway (RS256 Firebase JWT verification, zero client-side API keys, automated CI secret guards) and India DPDP Act 2023 per-user Firestore isolation."
     ],
-    icons: ["nvidia", "google", "aws"]
+    icons: ["nvidia", "google", "aws"],
+    link: "https://aegishealthai.co.in",
   },
   {
     id: "e2",
@@ -103,7 +129,8 @@ export const experienceData: Experience[] = [
       "Integrated multilingual Google Cloud / Gemini AI concierge for smart catalog discovery, studio trivia, and conversational support across Marathi, Hindi, and English.",
       "Directed end-to-end post-production, 4K DaVinci Resolve color grading, audio restoration, and trailer editing for landmark films (Matru Devo Bhavah, Bindhast, Chimani Pakhar), scaling digital reach via YouTube SEO."
     ],
-    icons: ["google", "aws"]
+    icons: ["google", "aws"],
+    link: "https://www.deoyanimovies.com",
   },
   {
     id: "e5",
@@ -116,7 +143,8 @@ export const experienceData: Experience[] = [
       "Built a multilingual AI Travel Concierge (English, Hindi/Hinglish, Marathi), collaborative Family Trip Rooms, transparent INR/GST/TCS pricing breakdown, interactive MapLibre & Blender 3D visuals, and an India DPDP-aligned Traveler Vault.",
       "Directed cross-state expedition logistics, senior-comfort sacred pilgrimage circuits, group tour operations, and contingency planning since 2018."
     ],
-    icons: ["cloudflare", "google"]
+    icons: ["cloudflare", "google"],
+    link: "https://anamikatours.com",
   },
   {
     id: "e3",
@@ -154,7 +182,10 @@ export const projectsData: Project[] = [
     result: "Live 24/7 at aegishealthai.co.in — officially accepted into NVIDIA Inception (Nov 2026), Google for Startups Cloud Program (Nov 2026), and AWS Activate (Jun 2026).",
     tools: ["React 19", "Cloudflare Edge", "Vertex AI & Gemini", "Discovery Engine", "NVIDIA NIM", "Firebase", "DPDP Security"],
     category: "Full-Stack AI",
-    link: "https://aegishealthai.co.in"
+    link: "https://aegishealthai.co.in",
+    accent: "cyan",
+    metricBadge: "3x Program Backed · v2.1 Live",
+    relatedTopic: "aegis",
   },
   {
     id: "p0",
@@ -165,7 +196,10 @@ export const projectsData: Project[] = [
     result: "Live in production at deoyanimovies.com, monetizing premier banner catalog films (Bindhast, Matru Devo Bhavah, Chimani Pakhar) with sub-second time-to-first-frame and zero-piracy stream protection.",
     tools: ["React 19", "Bunny Stream CDN", "Multi-DRM", "Razorpay TVOD", "Firebase Firestore", "Google Gemini", "Capacitor Mobile"],
     category: "Full-Stack Media",
-    link: "https://www.deoyanimovies.com"
+    link: "https://www.deoyanimovies.com",
+    accent: "gold",
+    metricBadge: "Multi-DRM · 2-Device Mutex",
+    relatedTopic: "deoyani",
   },
   {
     id: "p6",
@@ -176,7 +210,10 @@ export const projectsData: Project[] = [
     result: "Shipped live at anamikatours.com with zero client-side secret exposure, first-party Firebase Auth reverse proxy, and sub-180 KB initial JS payload.",
     tools: ["React 19", "Cloudflare Workers & Pages", "Edge Gemini AI", "MapLibre GL", "Blender 3D", "Firebase Auth", "Tailwind CSS v4"],
     category: "Full-Stack AI",
-    link: "https://anamikatours.com"
+    link: "https://anamikatours.com",
+    accent: "emerald",
+    metricBadge: "3-Lang Edge AI · Blender 3D",
+    relatedTopic: "anamika",
   },
   {
     id: "p5",
@@ -187,7 +224,9 @@ export const projectsData: Project[] = [
     result: "Enabled uninterrupted, zero-downtime billing and stock reconciliation for wholesalers regardless of internet stability.",
     tools: ["Electron", "React", "Local SQLite DB", "Tailwind CSS", "Cloud Run"],
     category: "Systems",
-    link: "https://arthadesk-distributor-billing-management-software-896741049937.asia-southeast1.run.app/"
+    link: "https://arthadesk-distributor-billing-management-software-896741049937.asia-southeast1.run.app/",
+    accent: "violet",
+    metricBadge: "Zero-Downtime SQLite ERP",
   },
   {
     id: "p2",
@@ -198,6 +237,8 @@ export const projectsData: Project[] = [
     result: "Delivered landmark Marathi, Hindi, and Bhojpuri film masters and secured multi-year creative retainers across Mumbai and Dubai.",
     tools: ["DaVinci Resolve 4K", "Premiere Pro", "After Effects", "CBFC Mastering"],
     category: "Creative",
+    accent: "gold",
+    metricBadge: "4K ACES · 5+ Yrs Studio Lead",
   },
   {
     id: "p3",
@@ -208,6 +249,8 @@ export const projectsData: Project[] = [
     result: "Delivered sustained uplift in organic impressions, multi-channel subscriber growth, and rapid product launch velocity.",
     tools: ["Technical SEO", "YouTube Studio", "Google Analytics", "Launch Automation"],
     category: "Growth",
+    accent: "cyan",
+    metricBadge: "Programmatic Launch Ops",
   }
 ];
 

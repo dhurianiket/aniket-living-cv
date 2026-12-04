@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from "react";
+import type { CaseStudyTopic, ViewMode } from "./types";
 
-export type ViewMode = "default" | "recruiter" | "founder" | "creative";
-export type CaseStudyTopic = "aegis" | "deoyani" | "anamika";
+export type { ViewMode, CaseStudyTopic };
 
 interface AppStateContextType {
   mode: ViewMode;
@@ -14,6 +14,8 @@ interface AppStateContextType {
   setCaseStudyTopic: (topic: CaseStudyTopic) => void;
   isMiniBrainOpen: boolean;
   setMiniBrainOpen: (open: boolean) => void;
+  isCommandPaletteOpen: boolean;
+  setCommandPaletteOpen: (open: boolean) => void;
   reduceMotion: boolean;
   setReduceMotion: (reduce: boolean) => void;
 }
@@ -26,6 +28,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [isCaseStudyOpen, setCaseStudyOpen] = useState(false);
   const [caseStudyTopic, setCaseStudyTopic] = useState<CaseStudyTopic>("deoyani");
   const [isMiniBrainOpen, setMiniBrainOpen] = useState(false);
+  const [isCommandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -35,6 +38,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const handler = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
     mediaQuery.addEventListener("change", handler);
     return () => mediaQuery.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   return (
@@ -50,6 +64,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setCaseStudyTopic,
         isMiniBrainOpen,
         setMiniBrainOpen,
+        isCommandPaletteOpen,
+        setCommandPaletteOpen,
         reduceMotion,
         setReduceMotion,
       }}
