@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { collection, addDoc, serverTimestamp, getDocs, query, limit } from 'firebase/firestore';
-import { db, auth } from '../lib/firebase';
+import { db } from '../lib/firebase';
 
 export enum OperationType {
   CREATE = 'create',
@@ -15,47 +15,31 @@ export interface FirestoreErrorInfo {
   error: string;
   operationType: OperationType;
   path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  }
 }
 
 export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
-  const errMessage = error instanceof Error ? error.message : String(error);
-  
-  const isPermissionError = 
-    errMessage.toLowerCase().includes('permission') || 
-    errMessage.toLowerCase().includes('insufficient');
+  const errCode =
+    typeof error === 'object' && error !== null && 'code' in error && typeof (error as { code?: unknown }).code === 'string'
+      ? (error as { code: string }).code
+      : null;
+  const rawMessage = error instanceof Error ? error.message : String(error);
+  const sanitizedError = errCode || rawMessage.slice(0, 160);
 
+  const isPermissionError =
+    sanitizedError.toLowerCase().includes('permission') ||
+    sanitizedError.toLowerCase().includes('insufficient');
+
+  // Privacy-by-design: log only non-PII diagnostic fields (never user emails, UIDs, or provider data)
   const errInfo: FirestoreErrorInfo = {
-    error: errMessage,
-    authInfo: {
-      userId: auth?.currentUser?.uid || null,
-      email: auth?.currentUser?.email || null,
-      emailVerified: auth?.currentUser?.emailVerified || null,
-      isAnonymous: auth?.currentUser?.isAnonymous || null,
-      tenantId: auth?.currentUser?.tenantId || null,
-      providerInfo: auth?.currentUser?.providerData?.map(provider => ({
-        providerId: provider.providerId,
-        email: provider.email,
-      })) || []
-    },
+    error: sanitizedError,
     operationType,
-    path
+    path,
   };
 
-  console.error('Firestore Error Details:', JSON.stringify(errInfo));
-  
   if (isPermissionError) {
-    console.warn(`Permission error explicitly suppressed: ${errMessage}`);
+    console.warn('Firestore operation rejected by security rules:', JSON.stringify(errInfo));
+  } else {
+    console.error('Firestore diagnostic error:', JSON.stringify(errInfo));
   }
 }
 

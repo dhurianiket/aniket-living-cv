@@ -42,13 +42,11 @@ function getHealthEndpoint(): string {
  * Lightweight, non-blocking probe to check whether the Edge Worker & server-side Gemini binding are active.
  */
 export async function checkEdgeAiStatus(): Promise<EdgeHealthStatus> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4000);
   try {
     const res = await fetch(getHealthEndpoint(), {
       method: "GET",
       headers: { Accept: "application/json" },
-      signal: controller.signal,
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return { online: false, aiConfigured: false };
     const data = (await res.json()) as { ok?: boolean; aiConfigured?: boolean };
@@ -58,8 +56,6 @@ export async function checkEdgeAiStatus(): Promise<EdgeHealthStatus> {
     };
   } catch {
     return { online: false, aiConfigured: false };
-  } finally {
-    clearTimeout(timer);
   }
 }
 
@@ -258,9 +254,6 @@ export async function queryMiniBrain(
       text: m.text.trim().slice(0, 1200),
     }));
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
   try {
     const response = await fetch(getMiniBrainEndpoint(), {
       method: "POST",
@@ -272,7 +265,7 @@ export async function queryMiniBrain(
         prompt: sanitizedPrompt,
         history: formattedHistory,
       }),
-      signal: controller.signal,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     if (response.status === 429) {
@@ -301,8 +294,6 @@ export async function queryMiniBrain(
     }
   } catch {
     // Graceful fallback to grounded local knowledge engine
-  } finally {
-    clearTimeout(timer);
   }
 
   return {

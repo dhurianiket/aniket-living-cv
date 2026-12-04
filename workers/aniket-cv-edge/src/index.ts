@@ -1,7 +1,10 @@
 import { OBSIDIAN_SYSTEM_PROMPT } from './knowledge';
 import {
   SECURITY_HEADERS,
+  SECURITY_PROBE_REFUSAL,
   checkEdgeRateLimit,
+  isFetchMetadataAllowed,
+  isSecurityProbe,
   parseMiniBrainPayload,
   resolveCorsHeaders,
   sanitizeModelOutput,
@@ -76,10 +79,9 @@ async function queryGeminiUpstream(
       generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
     }
 
-    const timeoutController = new AbortController();
-    const timer = setTimeout(() => timeoutController.abort(), UPSTREAM_TIMEOUT_MS);
-    const onParentAbort = () => timeoutController.abort();
-    requestSignal?.addEventListener('abort', onParentAbort, { once: true });
+    const signal = requestSignal
+      ? AbortSignal.any([requestSignal, AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)])
+      : AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
 
     try {
       const response = await fetch(endpoint, {
@@ -96,7 +98,7 @@ async function queryGeminiUpstream(
           contents,
           generationConfig,
         }),
-        signal: timeoutController.signal,
+        signal,
       });
 
       if (!response.ok) {
@@ -138,9 +140,6 @@ async function queryGeminiUpstream(
         })
       );
       lastStatus = 504;
-    } finally {
-      clearTimeout(timer);
-      requestSignal?.removeEventListener('abort', onParentAbort);
     }
   }
 
@@ -167,6 +166,10 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
 
   if (!cors.allowed) {
     return jsonResponse({ ok: false, error: 'Origin not allowed.' }, 403, cors.headers);
+  }
+
+  if (!isFetchMetadataAllowed(request, cors.allowed)) {
+    return jsonResponse({ ok: false, error: 'Cross-site request blocked.' }, 403, cors.headers);
   }
 
   if (request.method === 'GET' && path === '/api/health') {
@@ -200,6 +203,25 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
     const parsed = await parseMiniBrainPayload(request);
     if (parsed.ok === false) {
       return jsonResponse({ ok: false, error: parsed.error }, parsed.status, cors.headers);
+    }
+
+    if (isSecurityProbe(parsed.data.prompt)) {
+      console.log(
+        JSON.stringify({
+          message: 'minibrain_security_probe_blocked',
+          path,
+          promptLength: parsed.data.prompt.length,
+        })
+      );
+      return jsonResponse(
+        {
+          ok: true,
+          mode: 'security-guardrail',
+          reply: SECURITY_PROBE_REFUSAL,
+        },
+        200,
+        cors.headers
+      );
     }
 
     const apiKey = env.GEMINI_API_KEY?.trim();

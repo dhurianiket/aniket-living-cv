@@ -36,7 +36,7 @@ export function FeaturedProjects() {
   const sortedProjects =
     mode === "default"
       ? projectsData
-      : [...projectsData].sort(
+      : projectsData.toSorted(
           (a, b) => getCategoryPriority(a.category, mode) - getCategoryPriority(b.category, mode)
         );
 

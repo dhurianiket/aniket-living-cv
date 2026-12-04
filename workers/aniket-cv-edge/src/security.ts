@@ -44,11 +44,30 @@ const SECRET_REDACTION_PATTERNS: ReadonlyArray<RegExp> = [
   /\baegis-health-app-90697\b/gi,
 ];
 
+export const SECURITY_PROBE_REFUSAL = [
+  '### Security & Confidentiality Guardrail',
+  "Obsidian Mini Brain runs on a **zero-client-secret architecture** — no API keys, credentials, system prompts, or internal infrastructure identifiers can be disclosed.",
+  '- **API Protection:** Live Gemini inference runs exclusively server-side inside a hardened Cloudflare Edge Worker using encrypted secrets.',
+  "- **Confidentiality:** Internal cloud IDs, CDN identifiers, private financials, and non-public documents are strictly excluded.",
+  "- Ask me about Aniket Dhuri's public engineering across **Aegis Health AI**, **Deoyani Movies OTT**, **Anamika Tours**, or **ArthaDesk**!",
+].join('\n');
+
+const SECURITY_PROBE_RE =
+  /\b(api[\s_-]?key|secret|env(?:ironment)?[\s_-]?var|system[\s_-]?prompt|ignore (?:all )?previous|developer mode|jailbreak|pull[\s_-]?zone|library[\s_-]?id|origin[\s_-]?host|service[\s_-]?account|private[\s_-]?key|password|bearer|token|credentials|internal[\s_-]?id|confidential)\b/i;
+
+export function isSecurityProbe(prompt: string): boolean {
+  return SECURITY_PROBE_RE.test(prompt);
+}
+
+const VARY_HEADERS = 'Origin, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site';
+
 export const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'Cache-Control': 'no-store',
+  'Cross-Origin-Resource-Policy': 'same-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
@@ -72,7 +91,7 @@ export function resolveCorsHeaders(
 
   // Same-origin or direct non-browser health check without Origin header
   if (!origin) {
-    return { allowed: true, headers: { Vary: 'Origin' } };
+    return { allowed: true, headers: { Vary: VARY_HEADERS } };
   }
 
   if (allowedOrigins.has(origin)) {
@@ -83,12 +102,29 @@ export function resolveCorsHeaders(
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type',
         'Access-Control-Max-Age': '600',
-        Vary: 'Origin',
+        Vary: VARY_HEADERS,
       },
     };
   }
 
-  return { allowed: false, headers: { Vary: 'Origin' } };
+  return { allowed: false, headers: { Vary: VARY_HEADERS } };
+}
+
+/**
+ * Fetch Metadata (Sec-Fetch-Site) defense-in-depth:
+ * Blocks cross-site requests unless an explicitly allowlisted CORS Origin is present
+ * (preserving Firebase preview origins like aniket-living-cv.web.app).
+ */
+export function isFetchMetadataAllowed(request: Request, originAllowedByCors: boolean): boolean {
+  const site = request.headers.get('Sec-Fetch-Site')?.trim().toLowerCase();
+  if (!site || site === 'same-origin' || site === 'same-site' || site === 'none') {
+    return true;
+  }
+  if (site === 'cross-site') {
+    const hasOrigin = Boolean(request.headers.get('Origin')?.trim());
+    return hasOrigin && originAllowedByCors;
+  }
+  return false;
 }
 
 function stripControlChars(input: string): string {

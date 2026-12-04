@@ -65,7 +65,7 @@ jobs:
           cache-dependency-path: workers/aniket-cv-edge/package-lock.json
       - name: Install Edge Worker dependencies
         working-directory: workers/aniket-cv-edge
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Typecheck & Unit Tests (Edge Worker)
         working-directory: workers/aniket-cv-edge
         run: |

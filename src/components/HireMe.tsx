@@ -1,7 +1,32 @@
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, Code2, Database, LayoutTemplate, Workflow, Video } from "lucide-react";
-import { useAppState } from "../AppStateContext";
+import { useAppState, type ViewMode } from "../AppStateContext";
 import { cn } from "../utils";
+
+function getOfferingPriority(id: string, mode: ViewMode): number {
+  if (mode === "founder") {
+    if (id === "ai") return 0;
+    if (id === "health") return 1;
+    if (id === "dashboards") return 2;
+    if (id === "automation") return 3;
+    return 4;
+  }
+  if (mode === "recruiter") {
+    if (id === "dashboards") return 0;
+    if (id === "ai") return 1;
+    if (id === "health") return 2;
+    if (id === "automation") return 3;
+    return 4;
+  }
+  if (mode === "creative") {
+    if (id === "creative") return 0;
+    if (id === "automation") return 1;
+    if (id === "ai") return 2;
+    if (id === "dashboards") return 3;
+    return 4;
+  }
+  return 0;
+}
 
 export function HireMe() {
   const { mode, reduceMotion } = useAppState();
@@ -39,12 +64,12 @@ export function HireMe() {
     }
   ];
 
-  const sortedOfferings = [...offerings].sort((a, b) => {
-    if (mode === "founder" && (a.id === "ai" || a.id === "health")) return -1;
-    if (mode === "recruiter" && (a.id === "dashboards" || a.id === "ai")) return -1;
-    if (mode === "creative" && (a.id === "creative" || a.id === "automation")) return -1;
-    return 1;
-  });
+  const sortedOfferings =
+    mode === "default"
+      ? offerings
+      : offerings.toSorted(
+          (a, b) => getOfferingPriority(a.id, mode) - getOfferingPriority(b.id, mode)
+        );
 
   return (
     <section id="hire" className="relative py-32 px-6 sm:px-12 xl:px-24 z-10 border-t border-white/5 bg-gradient-to-b from-transparent to-brand-cyan/5">
