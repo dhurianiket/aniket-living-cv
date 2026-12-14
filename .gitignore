@@ -10,3 +10,5 @@ firebase-applet-config.json
 ._*
 **/.DS_Store
 **/._*
+graphify-out/
+.graphify/

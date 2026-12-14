@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "check:secrets": "node scripts/check-client-env.mjs --dist"
+    "check:secrets": "node scripts/check-client-env.mjs --dist",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",
