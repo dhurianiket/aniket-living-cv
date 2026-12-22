@@ -29,7 +29,7 @@
 | Metric | Verified Value |
 | --- | --- |
 | Package / Version | `aniket-living-cv` v`2.0.0` |
-| Core Frontend Stack | React `^19.0.1` · Vite `^6.4.5` · Tailwind `^4.1.14` · Three.js `^0.187.0` · Firebase `^12.19.0` |
+| Core Frontend Stack | React `^19.0.1` · Vite `^6.4.6` · Tailwind `^4.1.14` · Three.js `^0.187.0` · Firebase `^12.19.0` |
 | Edge Worker | `aniket-cv-edge` v`1.0.0` (compat `2026-12-04`, Wrangler `^4.166.0`) |
 | Frontend Modules (`src/`) | 25 components · 1 hooks · 2 lib helpers · 1 services |
 | Worker Source & Tests | 3 source modules · 1 Vitest test suite(s) |

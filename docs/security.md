@@ -57,7 +57,7 @@ flowchart TB
   - On `--dist` (`postbuild`), scans all text files in `dist/` (`.js`, `.mjs`, `.cjs`, `.css`, `.html`, `.json`, `.map`, `.txt`, `.xml`, `.webmanifest`, `.svg`) against 11 secret token formats (`AQ.*`, PEM private keys, `gh[pousr]_*`, `github_pat_*`, `whsec_*`, `sk_live`/`rk_live`/`sk-proj`/`sk-ant`, `rzp_*`, `xox*`, `AKIA*`, `GOCSPX-*`, `cfut_*`), confidential infra patterns, and any `AIza*` key not strictly matching `process.env.VITE_FIREBASE_API_KEY`.
 - **Local Pre-Commit Hook (`.git/hooks/pre-commit`):** Scans staged `git diff --cached` additions against 9 secret regexes and executes `node scripts/check-client-env.mjs` before allowing commits.
 - **GitHub Actions Job Isolation (`.github/workflows/firebase-hosting-merge.yml`):**
-  - `build_and_deploy` receives **only** the 7 public `VITE_FIREBASE_*` keys and `FIREBASE_SERVICE_ACCOUNT`.
+  - `build_and_deploy` receives **only** the 7 public `VITE_FIREBASE_*` keys and authenticates to Google Cloud via Keyless GitHub OIDC Workload Identity Federation (zero static service account JSON keys).
   - `deploy_edge_worker` runs in a separate job (`needs: build_and_deploy`) and pipes `secrets.GEMINI_API_KEY` directly into `wrangler secret put GEMINI_API_KEY`.
 
 ### 2.2 Cloudflare Edge Worker Security (`workers/aniket-cv-edge/src/security.ts`)

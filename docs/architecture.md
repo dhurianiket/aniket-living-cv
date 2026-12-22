@@ -211,7 +211,7 @@ flowchart LR
 | Root | dependency | `react-dom` | `^19.0.1` |
 | Root | dependency | `react-icons` | `^5.6.0` |
 | Root | dependency | `three` | `^0.187.0` |
-| Root | dependency | `vite` | `^6.4.5` |
+| Root | dependency | `vite` | `^6.4.6` |
 | Root | devDependency | `@types/node` | `^22.14.0` |
 | Root | devDependency | `@types/react` | `^19.3.3` |
 | Root | devDependency | `@types/react-dom` | `^19.3.0` |

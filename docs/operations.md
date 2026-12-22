@@ -44,9 +44,7 @@ npm run dev
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions Secret | `.github/workflows/firebase-hosting-merge.yml` |
 | `CLOUDFLARE_API_TOKEN` | GitHub Actions Secret | `.github/workflows/firebase-hosting-merge.yml` |
 | `DISABLE_HMR` | Build / Dev Tooling | `vite.config.ts` |
-| `FIREBASE_SERVICE_ACCOUNT` | GitHub Actions Secret | `.github/workflows/firebase-hosting-merge.yml` |
 | `GEMINI_API_KEY` | Cloudflare Worker Secret (Server-Only) | `workers/aniket-cv-edge/src/security.ts` |
-| `GITHUB_TOKEN` | GitHub Actions Built-in Token | `.github/workflows/firebase-hosting-merge.yml` |
 | `LOCAL_WORKER_URL` | Build / Dev Tooling | `vite.config.ts` |
 | `VITE_FIREBASE_API_KEY` | Public Client (`VITE_*`) | `.env.example` |
 | `VITE_FIREBASE_APP_ID` | Public Client (`VITE_*`) | `.env.example` |
@@ -73,7 +71,7 @@ flowchart LR
     SecJob --> Audit["check-client-env.mjs + npm audit (root & worker)"]
 
     Push --> MergeJob["firebase-hosting-merge.yml"]
-    MergeJob --> Job1["Job 1: build_and_deploy (ONLY VITE_FIREBASE_* secrets)"]
+    MergeJob --> Job1["Job 1: build_and_deploy (VITE_FIREBASE_* + Keyless OIDC WIF)"]
     Job1 --> LiveHost["Firebase Hosting Live (target: cv / aniket-living-cv)"]
     Job1 --> Job2["Job 2: deploy_edge_worker (needs: build_and_deploy)"]
     Job2 --> WorkerTest["worker lint + vitest (9 tests)"]

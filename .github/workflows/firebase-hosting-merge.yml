@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: deploy-main-${{ github.ref }}
@@ -39,14 +40,15 @@ jobs:
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Authenticate to Google Cloud via Keyless OIDC (Workload Identity Federation)
+        id: auth
+        uses: google-github-actions/auth@v2
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
-          channelId: live
-          projectId: 'aegis-health-app-90697'
-          target: 'cv'
-          firebaseToolsVersion: '15.34.0'
+          workload_identity_provider: 'projects/276903125313/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc'
+          service_account: 'firebase-adminsdk-fbsvc@aegis-health-app-90697.iam.gserviceaccount.com'
+          create_credentials_file: true
+      - name: Deploy SPA to Firebase Hosting (target: cv / aniket-living-cv)
+        run: npx --yes firebase-tools@latest deploy --only hosting:cv --project aegis-health-app-90697 --non-interactive --force
 
   deploy_edge_worker:
     name: Test & Deploy Obsidian Edge Worker

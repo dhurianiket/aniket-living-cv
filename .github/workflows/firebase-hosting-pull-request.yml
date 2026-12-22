@@ -9,6 +9,7 @@ permissions:
   contents: read
   pull-requests: write
   checks: write
+  id-token: write
 
 concurrency:
   group: pr-preview-${{ github.event.pull_request.number || github.ref }}
@@ -46,11 +47,14 @@ jobs:
           npm ci --no-audit --no-fund
           npm run lint
           npm test
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Authenticate to Google Cloud via Keyless OIDC (Workload Identity Federation)
         if: github.actor != 'dependabot[bot]'
+        id: auth
+        uses: google-github-actions/auth@v2
         with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
-          projectId: 'aegis-health-app-90697'
-          target: 'cv'
-          firebaseToolsVersion: '15.34.0'
+          workload_identity_provider: 'projects/276903125313/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc'
+          service_account: 'firebase-adminsdk-fbsvc@aegis-health-app-90697.iam.gserviceaccount.com'
+          create_credentials_file: true
+      - name: Deploy PR Preview to Firebase Hosting (target: cv)
+        if: github.actor != 'dependabot[bot]'
+        run: npx --yes firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --only cv --project aegis-health-app-90697 --expires 7d --non-interactive
