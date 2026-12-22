@@ -33,7 +33,7 @@
 | Edge Worker | `aniket-cv-edge` v`1.0.0` (compat `2026-12-04`, Wrangler `^4.166.0`) |
 | Frontend Modules (`src/`) | 25 components · 1 hooks · 2 lib helpers · 1 services |
 | Worker Source & Tests | 3 source modules · 1 Vitest test suite(s) |
-| Public Assets (`public/`) | 6 static files |
+| Public Assets (`public/`) | 8 static files |
 | CI/CD Workflows (`.github/workflows/`) | 4 active workflow files |
 <!-- AUTO-SYNC:END:meta-snapshot -->
 

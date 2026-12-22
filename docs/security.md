@@ -18,7 +18,7 @@ flowchart TB
     end
 
     subgraph Transport["Layer 2: Browser Transport & CSP (firebase.json)"]
-        CSP["Strict CSP: script-src 'self', frame-ancestors 'none', object-src 'none', base-uri 'none'"]
+        CSP["Strict CSP: script-src 'self' + GA4/CF RUM (zero 'unsafe-inline'), frame-ancestors 'none', object-src 'none', base-uri 'none'"]
         SecHdrs["HSTS + nosniff + X-Frame-Options DENY + COOP + CORP + Permissions-Policy"]
         XSS["Zero dangerouslySetInnerHTML + isSafeHref() URL allowlist + _honey form trap"]
     end
@@ -82,6 +82,7 @@ flowchart TB
 - **Zero `dangerouslySetInnerHTML`:** `ObsidianMiniBrain.tsx:26-36` renders Markdown via a custom React tokenizer and validates all anchor links through `isSafeHref()` (permitting only `/`, `#`, `https:`, `http:`, `mailto:`).
 - **Contact Form Anti-Spam (`ProofContact.tsx:53, 98-106, 559-568`):** Hidden `_honey` honeypot field returns a fake success state silently without invoking Firestore or FormSubmit.
 - **Firebase Hosting Security Headers & CSP (`firebase.json:17-53`):** Auto-synced below.
+- **Zero-Inline GA4 & Cloudflare RUM (`public/ga-init.js`, `public/sitemap.xml`):** Loads GA4 (`G-KKGF16H7CY`, Consent Mode v2, zero-ad, localhost/127.0.0.1 excluded) via an external same-origin script so `script-src` never requires `'unsafe-inline'`, alongside Cloudflare Insights RUM beacons and `public/sitemap.xml` referenced by `public/robots.txt`.
 
 ### 2.4 Firestore Data Protection (`firestore.rules`)
 - Default-deny catch-all at root (`match /{document=**} { allow read, write: if false; }`).
@@ -108,7 +109,7 @@ flowchart TB
 | `**` | `Cross-Origin-Opener-Policy` | `same-origin-allow-popups` |
 | `**` | `Cross-Origin-Resource-Policy` | `same-origin` |
 | `**` | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
-| `**` | `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://aniket.aegishealthai.co.in https://formsubmit.co https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://www.google-analytics.com; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests` |
+| `**` | `Content-Security-Policy` | `default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://aniket.aegishealthai.co.in https://formsubmit.co https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseinstallations.googleapis.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests` |
 | `**/*.@(js\|css)` | `Cache-Control` | `public, max-age=31536000, immutable` |
 | `**/*.@(jpg\|jpeg\|gif\|png\|svg\|webp\|woff\|woff2\|ttf\|otf)` | `Cache-Control` | `public, max-age=31536000, immutable` |
 | `/Aniket_Dhuri_Executive_Resume.pdf` | `Cache-Control` | `public, max-age=3600, must-revalidate` |
