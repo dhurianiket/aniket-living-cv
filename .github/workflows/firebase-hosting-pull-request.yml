@@ -55,6 +55,6 @@ jobs:
           workload_identity_provider: 'projects/276903125313/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc'
           service_account: 'firebase-adminsdk-fbsvc@aegis-health-app-90697.iam.gserviceaccount.com'
           create_credentials_file: true
-      - name: Deploy PR Preview to Firebase Hosting (target: cv)
+      - name: 'Deploy PR Preview to Firebase Hosting (target: cv)'
         if: github.actor != 'dependabot[bot]'
         run: npx --yes firebase-tools@latest hosting:channel:deploy "pr-${{ github.event.pull_request.number }}" --only cv --project aegis-health-app-90697 --expires 7d --non-interactive

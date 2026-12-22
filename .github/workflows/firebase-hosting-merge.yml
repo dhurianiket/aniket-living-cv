@@ -47,7 +47,7 @@ jobs:
           workload_identity_provider: 'projects/276903125313/locations/global/workloadIdentityPools/github-actions-pool/providers/github-oidc'
           service_account: 'firebase-adminsdk-fbsvc@aegis-health-app-90697.iam.gserviceaccount.com'
           create_credentials_file: true
-      - name: Deploy SPA to Firebase Hosting (target: cv / aniket-living-cv)
+      - name: 'Deploy SPA to Firebase Hosting (target: cv / aniket-living-cv)'
         run: npx --yes firebase-tools@latest deploy --only hosting:cv --project aegis-health-app-90697 --non-interactive --force
 
   deploy_edge_worker:
