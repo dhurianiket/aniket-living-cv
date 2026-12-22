@@ -113,6 +113,7 @@ flowchart TB
 | `**/*.@(js\|css)` | `Cache-Control` | `public, max-age=31536000, immutable` |
 | `**/*.@(jpg\|jpeg\|gif\|png\|svg\|webp\|woff\|woff2\|ttf\|otf)` | `Cache-Control` | `public, max-age=31536000, immutable` |
 | `/Aniket_Dhuri_Executive_Resume.pdf` | `Cache-Control` | `public, max-age=3600, must-revalidate` |
+| `/ga-init.js` | `Cache-Control` | `public, max-age=3600, must-revalidate` |
 <!-- AUTO-SYNC:END:hosting-headers-matrix -->
 
 ---
